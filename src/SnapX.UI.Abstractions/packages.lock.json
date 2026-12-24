@@ -8,6 +8,12 @@
         "resolved": "1.27.72",
         "contentHash": "5HuliPCJrxHbjLMBr3Kl6EbCfmbAcbarX4EGxW7xuO1MujoPxbNUpMDti1fjlyT6lFXokCqkF3SZJ1X2/n0bEQ=="
       },
+      "CommunityToolkit.Mvvm": {
+        "type": "Direct",
+        "requested": "[8.4.2, )",
+        "resolved": "8.4.2",
+        "contentHash": "WadCzGEc2U+3e20avRLng4qNtt4zoOGWrdUISqJWrHe3/FSnrYjuM5Sb4yQb09LhkBXrrI4Zt3dLKgRMbItsrg=="
+      },
       "DotNetProjectFile.Analyzers": {
         "type": "Direct",
         "requested": "[1.20.0, )",

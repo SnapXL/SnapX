@@ -2,4 +2,8 @@
   <PropertyGroup>
     <Description>Defines shared user interface contracts, models, and abstractions independent of the presentation framework.</Description>
   </PropertyGroup>
+
+  <ItemGroup Label="Packages">
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
 </Project>

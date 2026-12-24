@@ -1,16 +1,25 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 namespace Avalonia;
 
 using Avalonia.Logging;
 
-#pragma warning disable SA1600 // Elements should be documented
+/// <summary>
+/// Trim-friendly replacement for Avalonia.Desktop's platform detection.
+/// Only backends for the target platform are compiled in.
+/// </summary>
 internal static class AppBuilderPlatformExtensions
-#pragma warning restore SA1600 // Elements should be documented
 {
+    /// <param name="builder">The app builder to configure.</param>
     extension(AppBuilder builder)
     {
-#pragma warning disable SA1600 // Elements should be documented
+        /// <summary>
+        /// Configures HarfBuzz, Skia and the windowing backend for the current OS.
+        /// FreeBSD tries Wayland and falls back to X11.
+        /// Linux gets X11 here; chain UseWaylandWithFallback() for Wayland.
+        /// </summary>
+        /// <returns>The same builder, for chaining.</returns>
         public AppBuilder UsePlatformDetect()
-#pragma warning restore SA1600 // Elements should be documented
         {
             ArgumentNullException.ThrowIfNull(builder);
 
@@ -42,21 +51,27 @@ internal static class AppBuilderPlatformExtensions
 #if FREEBSD
                 if (OperatingSystem.IsFreeBSD())
                 {
-                    UseWaylandWithFallback(builder);
+                    UseFreeBsdWayland(builder);
                 }
 #endif
                 return builder;
             }
 #endif
 
-            Logger.TryGet(LogEventLevel.Warning, area: "Platform")?.Log(builder, messageTemplate: "No Avalonia platform backend was compiled in for this operating system");
+            Logger.TryGet(LogEventLevel.Warning, LogArea.Platform)?.Log(builder, messageTemplate: "No Avalonia platform backend was compiled in for this operating system");
 
             return builder;
         }
     }
 
 #if FREEBSD
-    private static void UseWaylandWithFallback(AppBuilder builder)
+    /// <summary>
+    /// Wraps the configured backend as a fallback in case Wayland fails to initialize.
+    /// </summary>
+    /// <param name="builder">A builder with the fallback backend already configured.</param>
+    /// <exception cref="InvalidOperationException">A windowing backend is missing.</exception>
+    [SuppressMessage("Design", "CA1031:Do not catch general exception types", Justification = "Any Wayland init failure should fall back.")]
+    private static void UseFreeBsdWayland(AppBuilder builder)
     {
         var fallback = builder.WindowingSubsystemInitializer
             ?? throw new InvalidOperationException("A fallback windowing backend must be configured before enabling Wayland.");
@@ -72,9 +87,7 @@ internal static class AppBuilderPlatformExtensions
             {
                 wayland();
             }
-#pragma warning disable CA1031 // Do not catch general exception types
             catch (Exception ex)
-#pragma warning restore CA1031 // Do not catch general exception types
             {
                 Logger.TryGet(LogEventLevel.Warning, LogArea.Platform)?.Log(null, "Unable to initialize the Wayland backend, falling back: {Error}", ex);
                 fallback();
