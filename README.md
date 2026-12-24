@@ -4,11 +4,8 @@
   </a>
 </p>
 <h1 align="center">SnapX</h1>
-<h3 align="center">Capture, share, and automate your screenshots.</h3>
-<h3 align="center">Built on the foundations of <a href="https://getsharex.com">ShareX</a>, made cross-platform. </h3>
-<p align="center">
-  <b>Everything you love, engineered for speed. User-centric. Native. Powerful. </b>
-</p>
+<h3 align="center">Screenshot it, record it, find it again, share it.</h3>
+<h3 align="center">Built on the foundations of <a href="https://getsharex.com">ShareX</a>. </h3>
 
 <p align="center"><a href="https://github.com/SnapXL/SnapX"><img src="./.github/Screenshot.webp" alt="SnapX Interface" /></a></p>
 
@@ -34,66 +31,108 @@
 <br>
 
 > [!CAUTION]
-> SnapX is in **_Early Access_**.
-> The core upload engine and capture engine are currently experimental. An ongoing rewrite will improve stability, add essential features like hotkey support, and reduce app size. Progress reports are done via our Discord.
+> SnapX is in **Early Access**. Expect rough edges, and please tell us when you hit one.
 
-## Feature-wise
+# What you get
 
-[//]: # (- Elegance in user interfaces by separating essential settings from advanced or intermediate functionality)
-- Supporting high DPI screens
-- Screenshots on an HDR monitor aren't blown out<sup>[1]</sup>
-- Cross-platform OCR powered by [**PaddleOCR**](https://github.com/PaddlePaddle/PaddleOCR) for industry-leading precision. Experience accuracy that [**outperforms**](https://intuitionlabs.ai/articles/non-llm-ocr-technologies#paddleocr--industrial-grade-deep-ocr-baidu) PowerToys OCR, ShareX, Tesseract, and Windows' built in OCR.
-
-> [1] When tested on KDE Plasma Wayland 6.2.90 with HDR, the resulting screenshots' colors were not blown out. Your mileage may vary.
+- **Find any screenshot again.** SnapX reads the text in your images and describes what's in them, so you can just search.
+- **Copy from preview,** Want to copy a piece of text from your screenshot? Just select it and copy. No need to rerun OCR.
+- **No pile of duplicates.** Identical images are detected for you.
+- **Automatically organized.** Screenshots are organized by their content and context, without requiring manual sorting.
+- **Your history is the app.** The main window is one endlessly scrolling view of everything you've captured.
+- **HDR that looks right.** Save true HDR screenshots as JPEG XL, EXR or PNG, or convert to SDR with GPU-accelerated tone mapping. We also support HDR recording.
+- **Screen recording built in.** Our own native pipeline. FFmpeg is optional and not bundled.
+- **Instant Replay mode.** Want to save the last 30 seconds of what you were doing? Got you.
+- **Scrolling screenshots.** Just like the way they used to work in old ShareX versions.
+- **Advanced GIF creation, editing, and optimization.** Takes all features from dedicated GIF programs. REMOVEME.
+- **Fewer settings.** We set sensible defaults and removed the knobs you shouldn't need. The ones you care about are still there.
+- **Links that work.** Images and videos upload to [img.fish](https://img.fish/) by default, because we no longer want to depend on Imgur.
+- **Easy move from ShareX.** SnapX detects your ShareX install and asks if you want to import it.
+- **Your uploaders come along.** `.sxcu` custom uploaders work, as do about 95% of ShareX’s destinations.
+- **Resumable uploads.** Uploads survive crashes and connection drops, so your files don't disappear into the ether.
+- **Private by default.** OCR and image description run on your computer, no one else's.
 
 ## Supported Desktop Environments
 
-This application relies on XDG portals to handle screenshots in a secure and desktop-agnostic way. It is actively tested on:
+It is actively tested on:
 
 - **KDE Plasma** <img src="https://kde.org/images/plasma.svg" alt="KDE Plasma Logo" height="25" width="25"/>
 - **GNOME** <img src="https://github.com/user-attachments/assets/97fe5498-ea11-42af-ab09-f4c5f46ef4b0" alt="GNOME Logo" height="25" width="25"/>
+- **Hyprland**
 
 We also use direct X11 screenshot capture on X based environments.
 
 > [!TIP]
-> Other desktop environments or Wayland compositors, like Budgie, Cinnamon, MATE, Hyprland, and any others that have the right screenshot portal, should work, but they haven't been officially tested.
+> Other desktop environments or Wayland compositors, like Budgie, Cinnamon, MATE, and any others that have the right screenshot portal, should work, but they haven't been officially tested.
 
 ## Packaging
 
-See our quick start testing guide here to learn [how to test](https://github.com/SnapXL/SnapX/wiki/Testing) SnapX.
+**Quick Install**:
+
+Our quick install script uses standard packaging tools and system package managers. No custom package format or proprietary installer.
+
+```sh
+curl https://snapx.sh | sh
+```
 
 SnapX is packaged on:
 
-<!-- - [Flathub](https://flathub.org/en/apps/io.github.SnapXL.SnapX) <img src="https://github.com/user-attachments/assets/cb95b73e-8201-4750-b8b9-25b066574e12" alt="Flathub Logo" height="25" width="25" /> [PENDING] -->
-
-- **AUR:** [`snapx-ui`](https://aur.archlinux.org/packages/snapx-ui) <img src="https://github.com/user-attachments/assets/e9e43ff4-118a-4db1-8f71-9489adafcbf9" alt="Arch Linux Logo" height="30" width="30" />
+- **[Flathub](https://flathub.org/en/apps/sh.snapx.SnapX)** <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fexplore-feed.github.com%2Ftopics%2Fflathub%2Fflathub.png&f=1&nofb=1&ipt=cb6313cb5d5c5cd5287f6fa628b8583c53fd57ed1d8262cf6cbba2b549916bd1&ipo=images" alt="Flathub Logo" height="25" width="25" />
 - **Snapcraft:** [`ui-snapx`](https://snapcraft.io/ui-snapx) <img src="https://upload.wikimedia.org/wikipedia/en/a/ae/Snapcraft-logo-bird.svg" alt="Snapcraft Logo" height="25" width="25"/>
 - **Homebrew:**  [BrycensRanch/homebrew-repo](https://github.com/BrycensRanch/homebrew-repo) <img src="https://raw.githubusercontent.com/Homebrew/brew.sh/main/assets/img/homebrew.svg" alt="Homebrew Logo" height="25" width="25" />
 - **DEB/RPM Repo:** [Setup Instructions](https://github.com/SnapXL/SnapX/wiki/Adding-DEB-RPM-repository)
-
-**Flatpak** (Flathub pending)
-- **x86_64:** [Download](https://nightly.link/SnapXL/SnapX/workflows/build/develop/io.github.SnapXL.SnapX-x86_64.flatpak)
-- **aarch64:** [Download](https://nightly.link/SnapXL/SnapX/workflows/build/develop/io.github.SnapXL.SnapX-aarch64.flatpak)
+- **AUR:** [`snapx-ui`](https://aur.archlinux.org/packages/snapx-ui) <img src="https://github.com/user-attachments/assets/e9e43ff4-118a-4db1-8f71-9489adafcbf9" alt="Arch Linux Logo" height="30" width="30" />
 
 Additionally, you can download nightly builds from [here](https://nightly.link/SnapXL/SnapX/workflows/build/develop?preview).
 
 
-## Technical Details
+# Small by design
 
-- Uses [.NET 10](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview) and [ImageSharp](https://docs.sixlabors.com/articles/imagesharp/?tabs=tabid-1) (cross-platform image library).
-- Uses [SQLite](https://www.sqlite.org/about.html) for [image metadata like image hashes & history](https://github.com/SnapXL/SnapX/issues/28).
-- Uses [YAML](https://yaml.org) for a cleaner configuration supporting comments with auto migration from JSON.
-- UI is GPU-accelerated, leading to a more responsive UI & yet less CPU usage while navigating the UI. (Fixes low performance on 4K screens with a weak CPU)
-- Respects [XDG directory specification](https://specifications.freedesktop.org/basedir-spec/latest/), Symlinks ~/Documents/SnapX to respective config/data directory on Linux/macOS.
-- Uses [Direct3D11](https://learn.microsoft.com/en-us/windows/win32/direct2d/comparing-direct2d-and-gdi) & [WinRT](https://learn.microsoft.com/en-us/windows/apps/develop/platform/csharp-winrt/) to capture on Windows, [XCap](https://github.com/nashaofu/xcap) on macOS, and [XDG Portals](https://flatpak.github.io/xdg-desktop-portal/) on Linux.
-- Supports PNG (including animated variant), WEBP (including animated variant), AVIF, JPEG, GIFs (should be smaller than your typical ShareX GIF), TIFF, and BMP image formats.
-- Supports 95% of ShareX uploaders (we're a fork!).
+SnapX is **one 32 MiB executable** (~10MiB packed). ShareX's Rust/GPUI edition is 138 MB (~115MiB packed). We also pull in significantly fewer dependencies, and we publish an SBOM so you can see exactly what's inside.
+
+## At home on your system
+
+| Platform | How SnapX captures |
+| --- | --- |
+| Windows | Direct3D11 and Windows.Graphics.Capture |
+| macOS | ScreenCaptureKit |
+| Linux (Wayland) | Your compositor's own protocols first, then XDG portals, then X11 |
+| Linux (X11) | Direct X11 capture |
+
+**Hotkeys on Wayland** follow the same idea: your compositor's hotkey protocol if it has one, then the hotkey portal, then X11. If your compositor does it well, you get that experience.
+
+**Actively tested on** KDE Plasma, GNOME and Hyprland.
+
+**Text recognition** is powered by [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) and runs on your GPU on every platform, through Vulkan or Metal.
+
+## Tested before it reaches you
+
+Extensive automated testing has caught hundreds of bugs before they could reach you. We also have a 2 week release train that way beta testers catch bugs before they end up in your screenshots.
+
+## How we use AI
+
+Not to pile on features. We use it to spend our time on what you actually ask for. So ask: [open an issue](https://github.com/SnapXL/SnapX/issues).
+
+## Who's behind it
+
+SnapX comes from a long-time ShareX user and ShareX community moderator in Florida who is extremely passionate about software. I know what people love about ShareX, and I want you to have it wherever you work.
+
+SnapX is an independent project. It's development started in 2024. The ShareX project doesn't support it, so please report SnapX bugs here.
+
+## Under the hood
+
+- Uses [.NET 11 with NativeAOT](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/overview) and [SkiaSharp](https://dotnet.github.io/SkiaSharp) (cross-platform image processing).
+- Uses [Avalonia UI](https://avaloniaui.net/) for its cross-platform interface. Avalonia has been actively developed since 2013, with an established ecosystem, mature rendering infrastructure, extensive documentation, and years of production use. We prefer proven technology over constantly chasing new frameworks.
+- Respects [XDG directory specification](https://specifications.freedesktop.org/basedir-spec/latest/), Symlinks ~/Documents/SnapX to respective config/data directory.
+- Supports PNG (including animated variant), WEBP (including animated variant), AVIF, JPEG, JPEG XL, OpenEXR, GIFs, TIFF, and BMP image formats.
+- You can pipe files into SnapX via the CLI.
 - Allows you to fully configure SnapX via the Command Line via command flags & environment variables. Additionally, you can configure SnapX using the Windows Registry.
-- Keeps compatibility with the custom uploader configuration format (.sxcu).
+- Uses [OpenTelemetry](https://opentelemetry.io/) for built-in telemetry and automatic error reporting. Issues can be diagnosed without requiring users to manually submit bug reports or attach log files.
+- Automated testing to catches regressions and maintains stability.
 - As a user, you do **NOT** need to have .NET installed. Whether you're on Linux, Windows, macOS, or FreeBSD.
 
 
-What does this all mean? It means you'll be able to have a more **performant**, **reliable**, and **stylish** application.
+SnapX brings the familiar ShareX experience to more platforms, with a modern interface, searchable screenshot history, built-in recording, and a focus on keeping things fast and lightweight.
 
 You will *not* receive any support from the ShareX project for this software. \
 If you have any issues with this project or would like us to add any new feature, please **open an issue** in this repository or use the [`#development`](https://discord.com/channels/1267996919922430063/1404876855861051562) channel in our [Discord](https://discord.gg/ys3ZCzttVQ).
@@ -105,9 +144,7 @@ See [`BUILDING.md`](./.github/BUILDING.md) for build instructions.
 
 The documentation for contributing can be found at [`CONTRIBUTING.md`](./.github/CONTRIBUTING.md).
 
-## 🤝 Real People. Real Code. Soul. 💖
-
-Free-range, organic, non-GMO, and locally sourced developers. This code was created without causing any damage to any GPUs.
+## 🤝 Our Soul 💖
 
 <div align="center">
   <h3>👨‍💻 Espresso Consortium</h3>
@@ -200,9 +237,6 @@ Free-range, organic, non-GMO, and locally sourced developers. This code was crea
 
 <div align="center">
   <h3>🔬 Battle-tested by a select few</h3>
-  <p>We do not merely compile code; We <strong>dry-age</strong> it.</p>
-  <p>"Hallucinated" bug fixes are not what we do. We use a more conventional approach: look at a stack trace until someone breaks down in tears.</p>
-  <p>SnapX was built by the brave ones who wiped their eyes…<br>and kept clicking.</p>
 <table border="0">
   <tr>
     <td align="center" width="120">

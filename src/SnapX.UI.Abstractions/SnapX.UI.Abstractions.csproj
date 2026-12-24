@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Defines shared user interface contracts, models, and abstractions independent of the presentation framework.</Description>
+  </PropertyGroup>
+</Project>

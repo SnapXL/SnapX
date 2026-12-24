@@ -1,0 +1,95 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup Label="Identity">
+    <AssemblyName>snapx-ui</AssemblyName>
+    <AssemblyTitle>SnapX UI</AssemblyTitle>
+    <Description>Provides the cross-platform Avalonia desktop application and its user interface.</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/avalonia-logo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Output Type" Condition="'$(Configuration)' == 'Debug'">
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Output Type" Condition="'$(Configuration)' != 'Debug'">
+    <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Publishing">
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <PublishTrimmed>true</PublishTrimmed>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+
+    <DebuggerSupport>false</DebuggerSupport>
+    <EventSourceSupport>false</EventSourceSupport>
+    <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
+    <EnableUnsafeBinaryFormatterSerialization>false</EnableUnsafeBinaryFormatterSerialization>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <StackTraceSupport>false</StackTraceSupport>
+    <IlcGenerateStackTraceData>false</IlcGenerateStackTraceData>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Warnings">
+    <!-- Avalonia.Controls.DataGrid triggers trim warnings, the app works so I'm going to ignore this -->
+    <ILLinkTreatWarningsAsErrors>false</ILLinkTreatWarningsAsErrors>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2104;IL3053</WarningsNotAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup Label="Resources">
+    <AvaloniaResource Include="Assets/**" />
+  </ItemGroup>
+
+  <ItemGroup Label="Packages">
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="SkiaSharp" Version="4.157.0-rc.1.26560.6" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="FluentAvaloniaUI" Version="3.1.0" />
+    <PackageReference Include="FluentIcons.Avalonia.Fluent" Version="2.1.348" />
+    <PackageReference Include="Pure.DI" Version="2.5.11" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup Label="Avalonia (Shared)" Condition="'$(TargetDesktop)' == 'true'">
+    <PackageReference Include="Avalonia.HarfBuzz" Version="12.2.2" />
+  </ItemGroup>
+
+  <ItemGroup Label="Avalonia (Windows)" Condition="'$(TargetWindows)' == 'true'">
+    <PackageReference Include="Avalonia.Win32" Version="12.2.2" />
+  </ItemGroup>
+
+  <ItemGroup Label="Avalonia (macOS)" Condition="'$(TargetMacOS)' == 'true'">
+    <PackageReference Include="Avalonia.Native" Version="12.2.2" />
+  </ItemGroup>
+
+  <ItemGroup Label="Avalonia (Linux/FreeBSD)" Condition="'$(TargetLinux)' == 'true' or '$(TargetFreeBSD)' == 'true'">
+    <PackageReference Include="Avalonia.Wayland" Version="12.2.2" />
+    <PackageReference Include="Avalonia.X11" Version="12.2.2" />
+  </ItemGroup>
+
+  <ItemGroup Label="Native (Windows)" Condition="'$(IncludeNativeDeps)' == 'true' and '$(TargetWindows)' == 'true'">
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="4.157.0-rc.1.26560.6" />
+  </ItemGroup>
+
+  <ItemGroup Label="Native (macOS)" Condition="'$(IncludeNativeDeps)' == 'true' and '$(TargetMacOS)' == 'true'">
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="4.157.0-rc.1.26560.6" />
+  </ItemGroup>
+
+  <ItemGroup Label="Native (Linux)" Condition="'$(IncludeNativeDeps)' == 'true' and '$(TargetLinux)' == 'true'">
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.157.0-rc.1.26560.6" />
+  </ItemGroup>
+
+  <ItemGroup Label="Native (Static)" Condition="'$(LinkNativeDepsStatically)' == 'true'">
+    <PackageReference Include="BrycensRanch.StaticLink.Avalonia" Version="4.157.0-rc.1-8103.1" />
+    <PackageReference Update="SkiaSharp.NativeAssets.Win32" Publish="false" />
+    <PackageReference Update="SkiaSharp.NativeAssets.macOS" Publish="false" />
+    <PackageReference Update="SkiaSharp.NativeAssets.Linux" Publish="false" />
+  </ItemGroup>
+
+  <ItemGroup Label="Debug Packages" Condition="'$(Configuration)' == 'Debug'">
+    <PackageReference Include="ProDiagnostics" Version="12.2.0.1" />
+  </ItemGroup>
+
+</Project>

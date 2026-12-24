@@ -1,20 +1,22 @@
-﻿using System.Diagnostics;
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
+
+using System.Diagnostics;
 using System.Text;
 
-namespace DefaultNamespace;
+namespace SnapX.Build;
 
-// For Windows only. More importantly, when build.ps1 is invoked.
+// For Windows only.
 // The packaging logic has a hard dependency on the UNIX* Coreutils
 
-class PersistentGitBash : IDisposable
+internal sealed class PersistentGitBash : IDisposable
 {
-    private Process? bashProcess;
-    private readonly StringBuilder outputBuffer = new();
-    private readonly StringBuilder errorBuffer = new();
-    private TaskCompletionSource<(bool Success, string Output, string Error)>? commandCompletion;
-    private readonly Lock omegaLock = new();
+    private Process? BashProcess;
+    private readonly StringBuilder OutputBuffer = new();
+    private readonly StringBuilder ErrorBuffer = new();
+    private TaskCompletionSource<(bool Success, string Output, string Error)>? CommandCompletion;
+    private readonly Lock OmegaLock = new();
 
-    public PersistentGitBash(string bashPath)
+    internal PersistentGitBash(string bashPath)
     {
         var psi = new ProcessStartInfo
         {
@@ -24,79 +26,100 @@ class PersistentGitBash : IDisposable
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             UseShellExecute = false,
-            CreateNoWindow = true
+            CreateNoWindow = true,
         };
 
-        bashProcess = Process.Start(psi) ?? throw new Exception("Failed to start bash.exe");
+        BashProcess =
+            Process.Start(psi) ?? throw new DllNotFoundException("Failed to start bash.exe");
 
-        bashProcess.OutputDataReceived += OnOutputDataReceived;
-        bashProcess.ErrorDataReceived += OnErrorDataReceived;
-        bashProcess.BeginOutputReadLine();
-        bashProcess.BeginErrorReadLine();
+        BashProcess.OutputDataReceived += OnOutputDataReceived;
+        BashProcess.ErrorDataReceived += OnErrorDataReceived;
+        BashProcess.BeginOutputReadLine();
+        BashProcess.BeginErrorReadLine();
     }
 
     private void OnOutputDataReceived(object? sender, DataReceivedEventArgs e)
     {
-        if (e.Data == null) return;
-        lock (omegaLock)
+        if (e.Data == null)
         {
-            outputBuffer.AppendLine(e.Data);
+            return;
+        }
 
-            if (!e.Data.Contains("__CMD_DONE__")) return;
-            var success = e.Data.EndsWith("0");
-            var output = outputBuffer.ToString();
-            var error = errorBuffer.ToString();
-            outputBuffer.Clear();
-            errorBuffer.Clear();
+        lock (OmegaLock)
+        {
+            OutputBuffer.AppendLine(e.Data);
 
-            commandCompletion?.TrySetResult((success, output, error));
+            if (!e.Data.Contains("__CMD_DONE__", StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            var success = e.Data.EndsWith('0');
+            var output = OutputBuffer.ToString();
+            var error = ErrorBuffer.ToString();
+            OutputBuffer.Clear();
+            ErrorBuffer.Clear();
+
+            _ = (CommandCompletion?.TrySetResult((success, output, error)));
         }
     }
 
     private void OnErrorDataReceived(object? sender, DataReceivedEventArgs e)
     {
-        if (e.Data == null) return;
-        lock (omegaLock)
+        if (e.Data == null)
         {
-            errorBuffer.AppendLine(e.Data);
+            return;
+        }
+
+        lock (OmegaLock)
+        {
+            ErrorBuffer.AppendLine(e.Data);
         }
     }
 
-    public async Task<(bool Success, string Output, string Error)> RunCommandAsync(string command)
+    internal async Task<(bool Success, string Output, string Error)> RunCommandAsync(string command)
     {
-        if (bashProcess == null || bashProcess.HasExited)
-            throw new Exception("Bash process is not running");
-
-        lock (omegaLock)
+        if (BashProcess == null || BashProcess.HasExited)
         {
-            commandCompletion = new TaskCompletionSource<(bool, string, string)>();
-            outputBuffer.Clear();
-            errorBuffer.Clear();
+            throw new InvalidOperationException(
+                "Bash process is not running, did you install Git for Windows? Is it in your PATH?"
+            );
+        }
+
+        lock (OmegaLock)
+        {
+            CommandCompletion = new TaskCompletionSource<(bool, string, string)>();
+            OutputBuffer.Clear();
+            ErrorBuffer.Clear();
         }
 
         var wrappedCommand = $"{command}; printf \"\\n__CMD_DONE__$?\\n\"";
 
-        await bashProcess.StandardInput.WriteLineAsync(wrappedCommand);
-        await bashProcess.StandardInput.FlushAsync();
+        await BashProcess.StandardInput.WriteLineAsync(wrappedCommand).ConfigureAwait(false);
+        await BashProcess.StandardInput.FlushAsync().ConfigureAwait(false);
 
-        var result = await commandCompletion!.Task;
-        return result;
+        return await CommandCompletion.Task.ConfigureAwait(false);
     }
 
     public void Dispose()
     {
-        if (bashProcess == null) return;
+        if (BashProcess == null)
+        {
+            return;
+        }
+#pragma warning disable CA1031 // Do not catch general exception types
         try
         {
-            bashProcess.StandardInput.WriteLine("exit");
-            bashProcess.StandardInput.Flush();
-            bashProcess.WaitForExit(2000);
+            BashProcess.StandardInput.WriteLine("exit");
+            BashProcess.StandardInput.Flush();
+            _ = BashProcess.WaitForExit(2000);
         }
-        catch
+        catch (Exception ex)
         {
-            // Silence!
+            Console.Error.WriteLine($"Error while exiting PersistentGitBash: {ex}");
         }
-        bashProcess?.Dispose();
-        bashProcess = null!;
+#pragma warning restore CA1031 // Do not catch general exception types
+        BashProcess.Dispose();
+        BashProcess = null;
     }
 }

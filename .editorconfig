@@ -30,6 +30,8 @@ csharp_style_var_elsewhere = true
 csharp_style_var_for_built_in_types = true
 csharp_style_var_when_type_is_apparent = true
 dotnet_sort_system_directives_first = true
+file_header_template = SPDX-License-Identifier: GPL-3.0-or-later
+dotnet_diagnostic.IDE0073.severity = warning
 
 
 # IDE0051: Remove unused private member

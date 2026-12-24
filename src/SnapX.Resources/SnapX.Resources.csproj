@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Provides shared application resources, assets, and localization data.</Description>
+  </PropertyGroup>
+</Project>

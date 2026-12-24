@@ -1,49 +1,76 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 
-namespace DefaultNamespace;
+using System.IO.Abstractions;
 
-public class DirectoryService
+namespace SnapX.Build;
+
+internal class DirectoryService(
+    ILogger logger,
+    IFileSystem fileSystem,
+    IFileInstallService fileInstallService
+) : IDirectoryService
 {
-    private static IBuildLogger Logger = null!;
-    private static ICommandRunner CommandRunner = null!;
-
-    public DirectoryService(IBuildLogger logger, ICommandRunner commandRunner)
+    private const string DefaultMarkerFileName = "build.sh";
+    public async Task TryDeleteJsonFilesInDirectoryAsync(string directoryPath)
     {
-        Logger = logger;
-        CommandRunner = commandRunner;
-    }
-    public static void TryDeleteJsonFilesInDirectory(string directoryPath)
-    {
-        if (Directory.Exists(directoryPath))
+        if (fileSystem.Directory.Exists(directoryPath))
         {
-            foreach (var file in Directory.GetFiles(directoryPath, "*.json", SearchOption.TopDirectoryOnly))
+            foreach (
+                var file in fileSystem.Directory.GetFiles(
+                    directoryPath,
+                    "*.json",
+                    SearchOption.TopDirectoryOnly
+                )
+            )
             {
-                TryDeleteFile(file);
+                await TryDeleteFileAsync(file).ConfigureAwait(false);
             }
         }
     }
-    public static void TryDeleteFile(string path)
+
+    public async Task TryDeleteFileAsync(string path)
     {
-        if (!File.Exists(path)) return;
-        CommandRunner.RunInstallCommand($"-f {path}", "rm");
-        Logger.Information($"Removed file: {path}");
+        if (!fileSystem.File.Exists(path))
+        {
+            return;
+        }
+
+        await fileInstallService.RunInstallCommandAsync($"-f {path}", "rm").ConfigureAwait(false);
+        logger.Information("Removed file: {Path}", path);
     }
 
-    public static void TryDeleteEmptyDir(string path)
+    public async Task TryDeleteEmptyDirAsync(string path)
     {
-        if (!Directory.Exists(path) || Directory.EnumerateFileSystemEntries(path).Any()) return;
-        CommandRunner.RunInstallCommand(path, "rmdir");
-        Logger.Information($"Removed empty directory: {path}");
-    }
-    public static void TryDeleteMatchingFiles(string directoryPath, string[] searchPatterns)
-    {
-        if (!Directory.Exists(directoryPath))
+        if (
+            !fileSystem.Directory.Exists(path)
+            || fileSystem.Directory.EnumerateFileSystemEntries(path).Any()
+        )
+        {
             return;
+        }
+
+        await fileInstallService.RunInstallCommandAsync(path, "rmdir").ConfigureAwait(false);
+        logger.Information("Removed empty directory: {Path}", path);
+    }
+
+    public async Task TryDeleteMatchingFilesAsync(string directoryPath, string[] searchPatterns)
+    {
+        if (!fileSystem.Directory.Exists(directoryPath))
+        {
+            return;
+        }
 
         var filesToDelete = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var pattern in searchPatterns)
         {
-            foreach (var file in Directory.GetFiles(directoryPath, pattern, SearchOption.TopDirectoryOnly))
+            foreach (
+                var file in fileSystem.Directory.GetFiles(
+                    directoryPath,
+                    pattern,
+                    SearchOption.TopDirectoryOnly
+                )
+            )
             {
                 filesToDelete.Add(file);
             }
@@ -51,77 +78,62 @@ public class DirectoryService
 
         foreach (var file in filesToDelete)
         {
-            TryDeleteFile(file);
+            await TryDeleteFileAsync(file).ConfigureAwait(false);
         }
     }
-    public static void EnsureDirectoryExists(string directory)
+
+    public async Task EnsureDirectoryExistsAsync(string directory)
     {
-        if (Directory.Exists(directory)) return;
+        if (fileSystem.Directory.Exists(directory))
+        {
+            return;
+        }
+
         try
         {
-            // Attempt to create directory directly first.
             // This might require elevation if it's a protected path.
-            Directory.CreateDirectory(directory);
-            Logger.Information($"Successfully created directory: {directory}");
+            _ = fileSystem.Directory.CreateDirectory(directory);
+            logger.Information("Successfully created directory: {Directory}", directory);
         }
         catch (UnauthorizedAccessException)
         {
-            Logger.Warning($"Failed to create directory '{directory}' due to permissions. Attempting with install command.");
+            logger.Warning(
+                "Failed to create directory '{Directory}' due to permissions. Attempting with install command.",
+                directory
+            );
             // Fallback to RunInstallCommand which might use sudo
-            // Note: 'mkdir -p' is idempotent and creates parent directories.
-            CommandRunner.RunInstallCommand($"-p \"{directory}\"", "mkdir").GetAwaiter().GetResult();
-        }
-        catch (Exception ex)
-        {
-            Logger.Error($"Failed to create directory '{directory}': {ex.Message}");
-            throw; // Rethrow if it's not an auth issue handled by RunInstallCommand
+            await fileInstallService
+                .RunInstallCommandAsync($"-p \"{directory}\"", "mkdir")
+                .ConfigureAwait(false);
         }
     }
-    public static string FindRoot()
+
+    public string FindRoot(string? startPath = null, string? markerFileName = null)
     {
-        var dir = new DirectoryInfo(Directory.GetCurrentDirectory());
+        if (startPath is null)
+        {
+            startPath = fileSystem.Directory.GetCurrentDirectory();
+        }
+        else if (!fileSystem.Directory.Exists(startPath))
+        {
+            throw new DirectoryNotFoundException($"Start path '{startPath}' does not exist.");
+        }
+        markerFileName ??= DefaultMarkerFileName;
+        var dir = fileSystem.DirectoryInfo.New(path: startPath);
 
         while (dir != null)
         {
-            var buildScript = Path.Combine(dir.FullName, "build.sh"); // Assuming build.sh marks the root
-            if (File.Exists(buildScript))
+            var buildScript = fileSystem.Path.Combine(dir.FullName, markerFileName);
+            if (fileSystem.File.Exists(buildScript))
+            {
                 return dir.FullName;
+            }
 
             dir = dir.Parent;
         }
 
-        throw new InvalidOperationException("Could not locate root directory (no build.sh found in any parent directory).");
-    }
-
-    public static string ToUnixPath(string path)
-    {
-        if (!OperatingSystem.IsWindows()) return path;
-        // Heuristic to check if the path is ALREADY in a Unix-like format:
-        // - Starts with a forward slash (/)
-        // - Does NOT contain any backslashes (\)
-        // - Does NOT contain a Windows drive letter (e.g., C:)
-        // This is a heuristic and might not cover all edge cases, but covers common ones.
-        if (path.StartsWith("/") && !path.Contains('\\') && !Path.IsPathRooted(path.AsSpan(1)))
-        {
-            // It looks like a Unix-style path already (e.g., "/c/Users/...", "/usr/bin/").
-            // Just ensure it's properly quoted for the shell.
-            return $"\"{path.Replace("\"", "\\\"")}\"";
-        }
-        // 1. Convert backslashes to forward slashes
-        var unixStylePath = path.Replace('\\', '/');
-
-        // 2. Handle the drive letter (e.g., C:/ becomes /c/)
-        // This assumes standard Windows drive letters like C:, D:, etc.
-        if (unixStylePath is [_, ':', ..])
-        {
-            // Convert 'C:/' to '/c/'
-            // The drive letter is converted to lowercase as is common in Unix-like environments.
-            unixStylePath = "/" + unixStylePath[0].ToString().ToLowerInvariant() + unixStylePath.Substring(2);
-        }
-
-        // 3. Quote the path for shell script usage and escape any internal double quotes.
-        // This is crucial for paths containing spaces or other special shell characters.
-        // While file paths rarely contain double quotes, this ensures robustness.
-        return $"{unixStylePath.Replace("\"", "\\\"")}";
+        throw new FileNotFoundException(
+            $"Could not locate root directory (no {markerFileName} found in any parent directory)."
+        );
     }
 }

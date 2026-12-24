@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net11.0": {
+      "GitVersion.MsBuild": {
+        "type": "Direct",
+        "requested": "[7.0.2, )",
+        "resolved": "7.0.2",
+        "contentHash": "uzPobJ4eDIVWCfBV9TTx5LBqv4JgggZt1/uUDhlnzKvzRMIWEyVGSZcjhE69MDtdopCOq2N5hHGxW55Gp8cGJA=="
+      },
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "wgEpjIPWbtmESdZRPCrc1ydagvG7tHSvojmty7hckhYcQ1+ziCOyBYufPKcWznOhBqwfuBLA9GNNs19ptnsdTA=="
+      },
+      "snapx.domain": {
+        "type": "Project"
+      },
+      "snapx.secrets": {
+        "type": "Project"
+      },
+      "snapx.ui.abstractions": {
+        "type": "Project"
+      }
+    }
+  }
+}

@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net11.0": {
+      "GitVersion.MsBuild": {
+        "type": "Direct",
+        "requested": "[7.0.2, )",
+        "resolved": "7.0.2",
+        "contentHash": "uzPobJ4eDIVWCfBV9TTx5LBqv4JgggZt1/uUDhlnzKvzRMIWEyVGSZcjhE69MDtdopCOq2N5hHGxW55Gp8cGJA=="
+      },
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "wgEpjIPWbtmESdZRPCrc1ydagvG7tHSvojmty7hckhYcQ1+ziCOyBYufPKcWznOhBqwfuBLA9GNNs19ptnsdTA=="
+      },
+      "TUnit": {
+        "type": "Direct",
+        "requested": "[1.95.10, )",
+        "resolved": "1.95.10",
+        "contentHash": "TFEeP6lobSEkp7QV2RCkzLcO7+eukjG4emOogUY6j7XE6fhSiMQwLtisyFPb6aXa59HnlPcV6YW75rS7BbHxUA==",
+        "dependencies": {
+          "Microsoft.Testing.Extensions.CodeCoverage": "18.12.0",
+          "Microsoft.Testing.Extensions.Telemetry": "2.5.3",
+          "Microsoft.Testing.Extensions.TrxReport": "2.5.3",
+          "TUnit.Assertions": "1.95.10",
+          "TUnit.Engine": "1.95.10"
+        }
+      },
+      "BouncyCastle.Cryptography": {
+        "type": "Transitive",
+        "resolved": "2.7.0",
+        "contentHash": "U+12df8UEWHgBi04YVf/Lgi2dy3SItlIYvHjjEVa/BngCQIzDCDRBk50DDByCfDvSbe5pRNFr3b7UrVK2kMcLw=="
+      },
+      "FeatherQR": {
+        "type": "Transitive",
+        "resolved": "2.0.0-rc.3",
+        "contentHash": "5VSglpZkdodeKvBdVaCi+KjddlQugOQcflIpg51jS7zORDqIviRC3JlfjxQy1TzE0hW3LwV4cfWRcORof/2fdA=="
+      },
+      "FeatherQR.SkiaSharp": {
+        "type": "Transitive",
+        "resolved": "2.0.0-rc.3",
+        "contentHash": "PC4zZ2X4yRZ8g/47L9wWn0ft592QDW3VtyFGHaZwtCDRH2NpCPG2OzzF5dfQMqrWax7MArfoXvXjzk9XHT6mpw==",
+        "dependencies": {
+          "FeatherQR": "[2.0.0-rc.3]",
+          "SkiaSharp": "4.148.0"
+        }
+      },
+      "JxlSharp": {
+        "type": "Transitive",
+        "resolved": "0.15.2",
+        "contentHash": "8z+VXBZegZkOurc5/OzqmNRF4UplyBYBzEVH7DWHaGQwgAiv58XMnjzlXi5VJXrjTjCEsXNMSM0jxaSuFLD6zw==",
+        "dependencies": {
+          "System.Numerics.Tensors": "10.0.14"
+        }
+      },
+      "MetadataExtractor": {
+        "type": "Transitive",
+        "resolved": "2.10.0",
+        "contentHash": "e+w9vboDR1c+ITfr6gWa9UYAEyglVipASjf+Y8N0oBb2pQG0gbX5G3J3lmw8WFX7sua9oIo/pDQdIWFKTYHkSQ==",
+        "dependencies": {
+          "XmpCore": "6.1.10.1"
+        }
+      },
+      "Microsoft.ApplicationInsights": {
+        "type": "Transitive",
+        "resolved": "2.23.0",
+        "contentHash": "nWArUZTdU7iqZLycLKWe0TDms48KKGE6pONH2terYNa8REXiqixrMOkf1sk5DHGMaUTqONU2YkS4SAXBhLStgw=="
+      },
+      "Microsoft.DiaSymReader": {
+        "type": "Transitive",
+        "resolved": "2.2.10",
+        "contentHash": "zmGsm6b2y3STDa/Of7rdkkfTDV8VuGB8aCqIkLoJIQh5tL78K3zJ8OUyFKnfsaORXmGr9iOKwDkZfUjeXi+CwA=="
+      },
+      "Microsoft.Extensions.DependencyModel": {
+        "type": "Transitive",
+        "resolved": "10.0.10",
+        "contentHash": "rfZA1RjR021RPqSmIPovfz2aOd79TGqJ9BengbjnzIISOVwjLmuSDnhCMmiY/1c6iYvGolQ1iNGzkav0u11XEA=="
+      },
+      "Microsoft.Testing.Extensions.CodeCoverage": {
+        "type": "Transitive",
+        "resolved": "18.12.0",
+        "contentHash": "BST/sWYpKk9OXO7Yxktcg6FWORRsHU0EdCbMwZ7d3OqJsMKlrNHIZ30g0Ib4k5T5acJYXRBmg9mNrTU/N6cy1g==",
+        "dependencies": {
+          "Microsoft.DiaSymReader": "2.2.10",
+          "Microsoft.Extensions.DependencyModel": "10.0.10",
+          "Microsoft.Testing.Platform": "2.5.0",
+          "Mono.Cecil": "0.11.6"
+        }
+      },
+      "Microsoft.Testing.Extensions.Telemetry": {
+        "type": "Transitive",
+        "resolved": "2.5.3",
+        "contentHash": "5BGGnfS4MRiftGjOhq7WAJqwf6NIpR8WbHidSFzxoJLMzLwERLDPsWO56VNeuKdhmwPrSSNrlNIXiRj40AeXTQ==",
+        "dependencies": {
+          "Microsoft.ApplicationInsights": "2.23.0",
+          "Microsoft.Testing.Platform": "[2.5.3, 3.0.0)"
+        }
+      },
+      "Microsoft.Testing.Extensions.TrxReport": {
+        "type": "Transitive",
+        "resolved": "2.5.3",
+        "contentHash": "g+iSRKedpiZ9Kpkum1wJ3jWTeZhL+V/kmFHFT9IRhWDDZDSNPIlQCwS0kvn4f6NYtLHNUHdZLLqJ8lzi/ZEktg==",
+        "dependencies": {
+          "Microsoft.Testing.Extensions.TrxReport.Abstractions": "2.5.3",
+          "Microsoft.Testing.Platform": "[2.5.3, 3.0.0)"
+        }
+      },
+      "Microsoft.Testing.Extensions.TrxReport.Abstractions": {
+        "type": "Transitive",
+        "resolved": "2.5.3",
+        "contentHash": "Z/7g5CX3v4lk60s+QT52PS8SRiu9zNJ7KkICSAOea6UqIzDeGg6blXZO35LF1HKLwa8nITNKKRwHjEFBDBUD4g==",
+        "dependencies": {
+          "Microsoft.Testing.Platform": "[2.5.3, 3.0.0)"
+        }
+      },
+      "Microsoft.Testing.Platform": {
+        "type": "Transitive",
+        "resolved": "2.5.3",
+        "contentHash": "JG78yapjF3r3GUj5UWv3m6r4L5hhdusumlhSoO+bkUakMW4kAInn4q3ulnNy1tqNLiwfumFoukdd+NVGbC3A7g=="
+      },
+      "Microsoft.Testing.Platform.MSBuild": {
+        "type": "Transitive",
+        "resolved": "2.5.3",
+        "contentHash": "HmA8NReM+qPtk+CaYVT1WF24r0r0Xs1AXYItMZnjHysmv/5wtWvDamrIE8DCr/gCr4ZjptsmuV0ELoWHwY4l9w==",
+        "dependencies": {
+          "Microsoft.Testing.Platform": "[2.5.3, 3.0.0)"
+        }
+      },
+      "Mono.Cecil": {
+        "type": "Transitive",
+        "resolved": "0.11.6",
+        "contentHash": "f33RkDtZO8VlGXCtmQIviOtxgnUdym9xx/b1p9h91CRGOsJFxCFOFK1FDbVt1OCf1aWwYejUFa2MOQyFWTFjbA=="
+      },
+      "Sdcb.SimdCodecs": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "ZXj1EL4i/WBHGqBFV/qWOzRuNxHa3Ed4LXtXy5OlvvmQkZW7+C4U6zD87HJsZcyXQFpRiFGHjiG/BS0XFhXk2A==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0",
+          "Sdcb.SimdCodecs.Bmp": "2.1.0",
+          "Sdcb.SimdCodecs.Gif": "2.1.0",
+          "Sdcb.SimdCodecs.Ico": "2.1.0",
+          "Sdcb.SimdCodecs.Jbig2": "2.1.0",
+          "Sdcb.SimdCodecs.Jpeg": "2.1.0",
+          "Sdcb.SimdCodecs.Jpeg.GainMap": "2.1.0",
+          "Sdcb.SimdCodecs.Jpeg2000": "2.1.0",
+          "Sdcb.SimdCodecs.Png": "2.1.0",
+          "Sdcb.SimdCodecs.Pnm": "2.1.0",
+          "Sdcb.SimdCodecs.Qoi": "2.1.0",
+          "Sdcb.SimdCodecs.Tiff": "2.1.0",
+          "Sdcb.SimdCodecs.Webp": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Abstractions": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "rktFNCAQOIbuPgVG4uPMYu8GUwqpTedW16/4R5+JAyeAomiGi3Z29lNGE5gIcHahpZmQPrcMfFEapIZDAEIuJg=="
+      },
+      "Sdcb.SimdCodecs.Bmp": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "XhMyBQLhkiUpTPXw4GcLSjBeGkgTtpH+gZKmcyfzRArRhaAFGuAfoE0Lb24FIclrb5zP9GyJv7jMgWmeCpebNw==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0",
+          "Sdcb.SimdCodecs.Png": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Color.Icc": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "lkPLsZb+V0/yAM/FT4YVSID1U7YDHvIhPU0Z30XoTrXoTMtoteokiTLbjhLkohro+RjYMMqYjcEKnON79r6dpA==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Gif": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "X3qqmPNLWSt9yZwedgne1tMMKPGTuXW7MoBC3pzQR15OI+R6D3aFtqsVWrQDucL9EEsosUhzUZIa2qBdHGokgw==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Heif": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "Fl33rBHci+EPGDZa60v38Ns1oeMdYMtUlW4aFZYwRkMyZm+mo8YQz2a5y/ol1HYxkPbmlyX0C+k7+cN0nb5rVg==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Ico": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "MZq3sEqDAi2K4kDMgOFVDhCGlyXo5i+FLac20/KX5JAOtVkgC3Sr5TwfXvemlzVduJ31wrndJjxh8UE7+uDYFQ==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0",
+          "Sdcb.SimdCodecs.Bmp": "2.1.0",
+          "Sdcb.SimdCodecs.Png": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Jbig2": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "shF/NK5cRxMYRpV0YsO0SXRUF0GouEDy3poqNryojtkIWCDlPpeV4c8hGU5FC4EmGFcVXt7vYuCEjoBFEGtNjw==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Jpeg": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "UH+sRtcSQpOvWBRpLtfp/+YjWoD9dPVWTPTZagCXbQcd2mPaJKH2g9xGhgRiy4ppOhMo+JaEtA2QnqP4fJcLrw==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Jpeg.GainMap": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "2P0cNXY9X0N7bDFB8zybrorH6uaUN2WQ7bC858XaRD7mXlaY5qSIEVHq/z6qZtVFtj7xKMtVOH4NK04d7v/DuA==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0",
+          "Sdcb.SimdCodecs.Color.Icc": "2.1.0",
+          "Sdcb.SimdCodecs.Jpeg": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Jpeg2000": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "OonSYNAulmWefjhbaSSP3o8QXQLEojY2DftxhiqjpatQGZ4Wojga9f9qGzLtEz23sFnf32tSXAJi4fqVkZmetg==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Png": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "6oBzap56CNhEIPYBTolpwHNGyL5MH4Q5TZSJEv4UA/B7zTZynfUJV14cj7efVzHYouMRe4+mw92ucU6pCeKnHg==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0",
+          "Sdcb.SimdCodecs.Color.Icc": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Pnm": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "Wxc2WXEKxNV0F+XR+etpAnFB5mKmljBdzs2uSpUF4SCQ4NK2NyvfKv1ndXDMBUQaAzNTmjxkuBgpyTY/JdXRvQ==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Qoi": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "wZ/jZo5/1LaiXSSpiGevFK/1bTUxIEg+fyyPTcVvApu4AGP7eFItabkORGljG64sMhYeQrWH5aHfaHNOQfDMWg==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Tiff": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "/XDx5R0TloGXhcDtrBUAql476EjjRKON2IV+Qz/xhqR6GddPGFIUZ7lbB24TofkoLc9wafpCAiPRnfp04kGLIA==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0",
+          "Sdcb.SimdCodecs.Jpeg": "2.1.0",
+          "Sdcb.SimdCodecs.Png": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Webp": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "OZREo9eDLqpvNWchOEmKMaT9+NDY9KWlvkTmhU7Z9iwMD1K0gNhTbOOn76Bkfe0r7u38u1lTmuvXymi1WOWuTw==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdPaddleOCR": {
+        "type": "Transitive",
+        "resolved": "3.0.0",
+        "contentHash": "kIA7Nf9+CkoHU0RqicICZCc86yygD0eT3H26D5nurjR2b7CTmThaTyN27cMm81liL4fJi6F0DHN7YGldqFRIfQ==",
+        "dependencies": {
+          "Sdcb.SimdPaddleOCR.ModelProvider": "1.0.0"
+        }
+      },
+      "Sdcb.SimdPaddleOCR.ModelProvider": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "pVd52DFQ0J7Z6ThtCxrj3r0usMSmEUicKsTLsfhd658/eY8LhjFm9byagle9DlZeAghHI5KSaJZbS1p4To4+Zg=="
+      },
+      "SharpYaml": {
+        "type": "Transitive",
+        "resolved": "3.19.1",
+        "contentHash": "MdxiiKzjX9mQJe+x9FvGOwoLpQoU+i4kSIvmtkejYvR7fvOm/anGP+KBgM/qJXm47yRxcuG2Ziw/bCINOJr51g=="
+      },
+      "SkiaSharp": {
+        "type": "Transitive",
+        "resolved": "4.148.0",
+        "contentHash": "t+oZDnzvi0en060BFDTmJ16C0zjsiXRrtOe70luIuIi/exVZtl1obrYh8D+IoHlGtp7bqzEBVncafbAl0ttmPQ==",
+        "dependencies": {
+          "SkiaSharp.NativeAssets.Win32": "4.148.0",
+          "SkiaSharp.NativeAssets.macOS": "4.148.0"
+        }
+      },
+      "SkiaSharp.NativeAssets.macOS": {
+        "type": "Transitive",
+        "resolved": "4.148.0",
+        "contentHash": "1iESVxlqNNbQUiFODuyQJ/5dYUNYwGzZBUyaKNU3pJRM8zPFUkdMW0UZcZPvd6xwrjn53HYklJyKvetXC6ri+A=="
+      },
+      "SkiaSharp.NativeAssets.Win32": {
+        "type": "Transitive",
+        "resolved": "4.148.0",
+        "contentHash": "LegvQ9zAi9Tmot2YOLv8mcK+g3wbEYfCWUoC5JtyHaN8QrxsaMvfJ8pFPvnEOVuY8qXxs8vVqrO/x42/YaFDRA=="
+      },
+      "System.Numerics.Tensors": {
+        "type": "Transitive",
+        "resolved": "10.0.14",
+        "contentHash": "88DUO9lZZ/PfBwO51YKTd5TdVb+Cl31kd6imLKHUZxNXjnPU2V4mHIVT4f8rVK3T+sXXfDbHInzclnOHrK4azw=="
+      },
+      "Testably.Abstractions": {
+        "type": "Transitive",
+        "resolved": "11.1.0",
+        "contentHash": "/cCmdwOHoqsh4aSn4G7K25TiYRQf+BSYdzOB7A2854JWrxQMdrgTI6P5Oru/uRpkKxtzJiQGMYe+CVsuPROnpg==",
+        "dependencies": {
+          "Testably.Abstractions.Interface": "11.1.0"
+        }
+      },
+      "Testably.Abstractions.FileSystem.Interface": {
+        "type": "Transitive",
+        "resolved": "11.1.0",
+        "contentHash": "ijeocqwxQWPlcneMvPrPvKbVMTVtqwp3lAOZXuAtMGJFKmzFnFc7W02QsIi8bEZDkpK8ubTz7tLAoSaYVIo7Ng=="
+      },
+      "Testably.Abstractions.Interface": {
+        "type": "Transitive",
+        "resolved": "11.1.0",
+        "contentHash": "9RkXzVTsLye5est4Ixl0jj8Yby1PPMAOk81xuJYvSV2BBiJDxY3YGjOTE+Orqs5Lxr35kVPOP03FyDUyD7gmNg==",
+        "dependencies": {
+          "Testably.Abstractions.FileSystem.Interface": "11.1.0"
+        }
+      },
+      "Tmds.Ssh": {
+        "type": "Transitive",
+        "resolved": "0.91.0",
+        "contentHash": "v6DDHgMONxs3AASyn6uQwdHY5BLGk4uhSXYea5AwFG9qs58hn6mClCvAxp+YH/36owTkeX9p4+rcjoUWC/N8KA==",
+        "dependencies": {
+          "BouncyCastle.Cryptography": "2.7.0"
+        }
+      },
+      "TUnit.Assertions": {
+        "type": "Transitive",
+        "resolved": "1.95.10",
+        "contentHash": "3MiBKS6mnXuoTuQXy7/spIjrb6Fp7m+XweW9dD5OfnUI0k3IuDTEjCZHQ9MRS8M1avkoPDUZueAlPXPn+MiEwg=="
+      },
+      "TUnit.Core": {
+        "type": "Transitive",
+        "resolved": "1.95.10",
+        "contentHash": "3J2HZoZhKFxaied4ydVAW4T6gmeIvdkPP0k9vDcI7A/frtusqaIBBrkRajTfiPK0Hvqg/yy2pijGWXQyvgGDcQ=="
+      },
+      "TUnit.Engine": {
+        "type": "Transitive",
+        "resolved": "1.95.10",
+        "contentHash": "y7phrsAwTLFMk62LTzfWAt3kSM+UvFXwZiVG6WziFElIBNb3wUlRjD/v1VhKkOFMM4tjJQOC7mFffvN1vpuLfg==",
+        "dependencies": {
+          "Microsoft.Testing.Extensions.TrxReport.Abstractions": "2.5.3",
+          "Microsoft.Testing.Platform": "2.5.3",
+          "Microsoft.Testing.Platform.MSBuild": "2.5.3",
+          "TUnit.Core": "1.95.10"
+        }
+      },
+      "XmpCore": {
+        "type": "Transitive",
+        "resolved": "6.1.10.1",
+        "contentHash": "/Tp2/e39e7z8hLtS4TXt0FNNZHbf5yNFfHS0/59soXlgOzZlyRZivvzWpvujyaWkTWWgecp/1nHxkuc5vntn7A=="
+      },
+      "snapx.domain": {
+        "type": "Project"
+      },
+      "snapx.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "FeatherQR.SkiaSharp": "[2.0.0-rc.3, )",
+          "JxlSharp": "[0.15.2, )",
+          "MetadataExtractor": "[2.10.0, )",
+          "Sdcb.SimdCodecs": "[2.1.0, )",
+          "Sdcb.SimdCodecs.Heif": "[2.1.0, )",
+          "Sdcb.SimdPaddleOCR": "[3.0.0, )",
+          "SharpYaml": "[3.19.1, )",
+          "SnapX.Domain": "[0.5.0, )",
+          "SnapX.Secrets": "[0.5.0, )",
+          "SnapX.UseCases": "[0.5.0, )",
+          "Testably.Abstractions": "[11.1.0, )",
+          "Tmds.Ssh": "[0.91.0, )"
+        }
+      },
+      "snapx.secrets": {
+        "type": "Project"
+      },
+      "snapx.ui.abstractions": {
+        "type": "Project"
+      },
+      "snapx.usecases": {
+        "type": "Project",
+        "dependencies": {
+          "SnapX.Domain": "[0.5.0, )",
+          "SnapX.Secrets": "[0.5.0, )",
+          "SnapX.UI.Abstractions": "[0.5.0, )"
+        }
+      }
+    }
+  }
+}

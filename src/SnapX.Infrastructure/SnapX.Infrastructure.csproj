@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Provides infrastructure adapters that integrate application interfaces with external systems and platform-specific implementations.</Description>
+  </PropertyGroup>
+
+  <ItemGroup Label="Packages">
+    <PackageReference Include="FeatherQR.SkiaSharp" Version="2.0.0-rc.3" />
+    <PackageReference Include="JxlSharp" Version="0.15.2" />
+    <PackageReference Include="Sdcb.SimdCodecs" Version="2.1.0" />
+    <PackageReference Include="Sdcb.SimdCodecs.Heif" Version="2.1.0" />
+    <PackageReference Include="Sdcb.SimdPaddleOCR" Version="3.0.0" />
+    <PackageReference Include="SharpYaml" Version="3.19.1" />
+    <PackageReference Include="Testably.Abstractions" Version="11.1.0" />
+    <PackageReference Include="Tmds.Ssh" Version="0.91.0" />
+    <PackageReference Include="MetadataExtractor" Version="2.10.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../SnapX.UseCases/SnapX.UseCases.csproj" />
+
+    <ProjectReference Include="../SnapX.Domain/SnapX.Domain.csproj" />
+
+    <ProjectReference Include="../SnapX.Secrets/SnapX.Secrets.csproj" />
+  </ItemGroup>
+</Project>

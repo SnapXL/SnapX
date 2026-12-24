@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Defines the core business domain, including its entities, value objects, and domain rules.</Description>
+  </PropertyGroup>
+
+</Project>

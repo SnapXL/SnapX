@@ -1,93 +1,158 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+using System.IO.Abstractions;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace DefaultNamespace;
+namespace SnapX.Build;
 
-public class Build(IBuildLogger Logger, ICommandRunner CommandRunner, IFileSystem FileSystem, BuildConfig config)
+#pragma warning disable MA0049 // Type name should not match containing namespace
+internal class Build(
+#pragma warning restore MA0049 // Type name should not match containing namespace
+    ILogger logger,
+    ICommandRunner commandRunner,
+    IFileSystem fileSystem,
+    BuildConfig config
+)
 {
-    private bool _hasLoggedInfo;
+    private bool HasLoggedInfo;
 
-    public async Task ProcessBuildProject(
-        string project)
+    internal async Task ProcessBuildProjectAsync(string project)
     {
         LogBuildInfo();
 
-        var index = Array.IndexOf(config.projectsToBuild, project);
-        var assemblyName = config.knownAssemblyNames[index];
+        var index = Array.IndexOf(config.ProjectsToBuild, project);
+        var assemblyName = config.KnownAssemblyNames[index];
         var ridPart = $"-r {config.Runtime}";
-        var arch = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
-        var isUnsupportedArch = arch is "s390x" or "ppc64le";
+        var arch = RuntimeInformation.OSArchitecture.ToString().ToUpperInvariant();
+        var isUnsupportedArch = arch is "S390X" or "PPC64LE";
         var ridArg = OperatingSystem.IsLinux() && !isUnsupportedArch ? "" : ridPart;
 
-        await CommandRunner.RunAsync("dotnet", $"publish \"{project}\" --configuration {config.Configuration} --nologo -o \"{Path.Combine(config.OutputDir, assemblyName)}\" {ridArg} {config.ExtraArgs}");
+        await commandRunner
+            .RunAsync(
+                "dotnet",
+                $"publish \"{project}\" --configuration {config.Configuration} --nologo -o \"{fileSystem.Path.Combine(config.OutputDir, assemblyName)}\" {ridArg} {config.ExtraArgs}"
+            )
+            .ConfigureAwait(false);
 
-        if (project.Contains("NativeMessagingHost"))
+        if (project.Contains("NativeMessagingHost", StringComparison.OrdinalIgnoreCase))
         {
-            await HandleNativeMessagingHost(assemblyName, config.OutputDir, config.LibDir, config.projectsToBuild.Where(p => !p.Contains("NativeMessagingHost")));
-            await HandleRustLibCopy(config.RootDirectory, config.OutputDir);
+            await HandleNativeMessagingHostAsync(
+                    assemblyName,
+                    config.OutputDir,
+                    config.LibDir,
+                    config.ProjectsToBuild.Where(p =>
+                        !p.Contains("NativeMessagingHost", StringComparison.OrdinalIgnoreCase)
+                    )
+                )
+                .ConfigureAwait(false);
         }
     }
 
     private void LogBuildInfo()
     {
-        if (_hasLoggedInfo) return;
-        Logger.Information($"Operating System: {RuntimeInformation.OSDescription}");
-        Logger.Information($"SnapX Version: {config.SnapXVersion}");
-        Logger.Information($"Architecture: {RuntimeInformation.OSArchitecture}");
-        Logger.Information($"Runtime Identifier: {RuntimeInformation.RuntimeIdentifier}");
-        _hasLoggedInfo = true;
+        if (HasLoggedInfo)
+        {
+            return;
+        }
+
+        logger.Information("Operating System: {OSDescription}", RuntimeInformation.OSDescription);
+        logger.Information("SnapX Version: {SnapXVersion}", config.SnapXVersion);
+        logger.Information("Architecture: {OSArchitecture}", RuntimeInformation.OSArchitecture);
+        logger.Information("Runtime Identifier: {RuntimeIdentifier}", RuntimeInformation.RuntimeIdentifier);
+        HasLoggedInfo = true;
     }
 
-    private async Task HandleNativeMessagingHost(string assemblyName, string outputDir, string libDir, IEnumerable<string> otherProjects)
+    private async Task HandleNativeMessagingHostAsync(
+        string assemblyName,
+        string outputDir,
+        string libDir,
+        IEnumerable<string> otherProjects
+    )
     {
         var finalAssemblyName = assemblyName;
-        if (OperatingSystem.IsWindows()) finalAssemblyName += ".exe";
-        var sourceNMHOutputPath = Path.Combine(outputDir, assemblyName, finalAssemblyName);
+        if (OperatingSystem.IsWindows())
+        {
+            finalAssemblyName += ".exe";
+        }
+
+        var sourceNMHOutputPath = fileSystem.Path.Combine(
+            outputDir,
+            assemblyName,
+            finalAssemblyName
+        );
 
         foreach (var builtProject in otherProjects)
         {
-            var builtAssemblyName = config.knownAssemblyNames[Array.IndexOf(config.projectsToBuild, builtProject)];
-            FileSystem.FileCopy(sourceNMHOutputPath, Path.Combine(outputDir, builtAssemblyName, finalAssemblyName), overwrite: true);
+            var builtAssemblyName = config.KnownAssemblyNames[
+                Array.IndexOf(config.ProjectsToBuild, builtProject)
+            ];
+            fileSystem.File.Copy(
+                sourceNMHOutputPath,
+                fileSystem.Path.Combine(outputDir, builtAssemblyName, finalAssemblyName),
+                overwrite: true
+            );
         }
 
-        FileSystem.DirectoryDelete(Path.Combine(outputDir, assemblyName), true);
+        fileSystem.Directory.Delete(
+            fileSystem.Path.Combine(outputDir, assemblyName),
+            recursive: true
+        );
 
-        var manifestFiles = FileSystem.DirectoryGetFiles(outputDir, "host-manifest-*.json", SearchOption.AllDirectories);
-        foreach (var manifestFile in manifestFiles)
-        {
-            var json = JsonNode.Parse(await FileSystem.FileReadAllTextAsync(manifestFile))?.AsObject();
-            var NMHostPath = !OperatingSystem.IsWindows() ? Path.Join(libDir, "snapx", assemblyName) : null;
-
-            if (string.IsNullOrWhiteSpace(NMHostPath))
-            {
-                Logger.Information($"Skipping {manifestFile} since NMHostPath was not provided");
-                continue;
-            }
-            if (json is null) continue;
-            json["path"] = NMHostPath;
-
-            await FileSystem.FileWriteAllTextAsync(manifestFile, json.ToJsonString(new JsonSerializerOptions
-            {
-                WriteIndented = true,
-                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-            }));
-        }
+        var manifestFiles = fileSystem.Directory.GetFiles(
+            outputDir,
+            "host-manifest-*.json",
+            SearchOption.AllDirectories
+        );
+        await SyncManifestBinaryPathsAsync(assemblyName, libDir, manifestFiles)
+            .ConfigureAwait(false);
     }
 
-    private Task HandleRustLibCopy(string rootDirectory, string outputDir)
+    private async Task SyncManifestBinaryPathsAsync(
+        string assemblyName,
+        string libDir,
+        string[] manifestFiles
+    )
     {
-        const string rustLib = "libsnapxrust.dylib";
-        var sourcePath = Path.Combine(rootDirectory, "SnapX.Core", "ScreenCapture", "Rust", "target", "release", rustLib);
-
-        if (!File.Exists(sourcePath)) return Task.CompletedTask;
-
-        foreach (var dir in FileSystem.DirectoryGetDirectories(outputDir, "*", SearchOption.AllDirectories))
+        foreach (var manifestFile in manifestFiles)
         {
-            var destinationPath = Path.Combine(dir, rustLib);
-            FileSystem.FileCopy(sourcePath, destinationPath, overwrite: true);
-        }
+            var json = JsonNode
+                .Parse(await fileSystem.File.ReadAllTextAsync(manifestFile).ConfigureAwait(false))
+                ?.AsObject();
+            var nMHostPath = !OperatingSystem.IsWindows()
+                ? fileSystem.Path.Join(libDir, "snapx", assemblyName)
+                : null;
 
-        return Task.CompletedTask;
+            if (string.IsNullOrWhiteSpace(nMHostPath))
+            {
+                logger.Information("Skipping {ManifestFile} since NMHostPath was not provided", manifestFile);
+                continue;
+            }
+            if (json is null)
+            {
+                continue;
+            }
+
+            json["path"] = nMHostPath;
+
+            await fileSystem
+                .File.WriteAllTextAsync(
+                    manifestFile,
+                    json.ToJsonString(
+                        new JsonSerializerOptions
+                        {
+                            WriteIndented = true,
+                            Encoder = System
+                                .Text
+                                .Encodings
+                                .Web
+                                .JavaScriptEncoder
+                                .UnsafeRelaxedJsonEscaping,
+                        }
+                    )
+                )
+                .ConfigureAwait(false);
+        }
     }
 }

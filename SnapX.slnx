@@ -1,17 +1,54 @@
 <Solution>
-  <Folder Name="/Solution Items/">
-    <File Path=".editorconfig" />
-    <File Path="Directory.Build.props" />
-  </Folder>
-  <Project Path="build\build.csproj">
-    <Configuration Solution="Release|*" Project="*|*|NoBuild" />
-  </Project>
-  <Project Path="SnapX.Avalonia\SnapX.Avalonia.csproj" />
-  <Project Path="SnapX.CLI\SnapX.CLI.csproj" />
-  <Project Path="SnapX.CommonUI\SnapX.CommonUI.csproj" />
-  <Project Path="SnapX.Core\SnapX.Core.csproj" />
-  <Project Path="SnapX.NativeMessagingHost\SnapX.NativeMessagingHost.csproj" />
-  <Project Path="SnapX.Secrets/SnapX.Secrets.csproj">
-    <Configuration Solution="Release|*" Project="*|*|NoBuild" />
-  </Project>
+    <Folder Name="/Solution Items/">
+        <File Path=".editorconfig" />
+        <File Path="Directory.Build.props" />
+        <File Path="Directory.Packages.props" />
+        <File Path="GitVersion.yml" />
+        <File Path="global.json" />
+    </Folder>
+
+    <Folder Name="/Getting Started/">
+        <File Path="docs/developer/getting-started/BUILDING.md" />
+    </Folder>
+
+    <Folder Name="/Governance/">
+        <File Path=".github/CONTRIBUTING.md" />
+        <File Path="docs/developer/reference/CODE_STYLE.md" />
+        <File Path="docs/developer/reference/DOC_CODE_STYLE.md" />
+        <File Path="docs/developer/reference/VERSIONING.md" />
+    </Folder>
+
+    <Folder Name="/src/" />
+
+    <!--<Project Path="build/build.csproj">-->
+    <!--    <Configuration Solution="Release|*" Project="*|*|NoBuild" />-->
+    <!--</Project>-->
+    <Project Path="src/SnapX.Domain/SnapX.Domain.csproj" />
+    <Project Path="src/SnapX.Secrets/SnapX.Secrets.csproj" />
+    <Project Path="src/SnapX.UseCases/SnapX.UseCases.csproj" />
+    <Project Path="src/SnapX.Infrastructure/SnapX.Infrastructure.csproj" />
+    <Project Path="src/SnapX.Resources/SnapX.Resources.csproj" />
+    <Project Path="src/SnapX.UI.Abstractions/SnapX.UI.Abstractions.csproj" />
+    <Project Path="src/SnapX.PlatformServices/SnapX.PlatformServices.csproj" />
+    <Project Path="src/SnapX.Avalonia/SnapX.Avalonia.csproj" />
+    <Folder Name="/tests/">
+        <Project Path="tests/SnapX.Infrastructure.Tests.Approval/SnapX.Infrastructure.Tests.Approval.csproj" />
+        <Project Path="tests/SnapX.Infrastructure.Tests.Component/SnapX.Infrastructure.Tests.Component.csproj" />
+        <Project Path="tests/SnapX.Infrastructure.Tests.Integration/SnapX.Infrastructure.Tests.Integration.csproj" />
+        <Project Path="tests/SnapX.Infrastructure.Tests.Unit/SnapX.Infrastructure.Tests.Unit.csproj" />
+        <Project Path="tests/SnapX.Avalonia.Tests.Approval/SnapX.Avalonia.Tests.Approval.csproj" />
+        <Project Path="tests/SnapX.Avalonia.Tests.Component/SnapX.Avalonia.Tests.Component.csproj" />
+        <Project Path="tests/SnapX.Avalonia.Tests.Unit/SnapX.Avalonia.Tests.Unit.csproj" />
+        <Project Path="tests/SnapX.Domain.Tests.Approval/SnapX.Domain.Tests.Approval.csproj" />
+        <Project Path="tests/SnapX.Domain.Tests.Component/SnapX.Domain.Tests.Component.csproj" />
+        <Project Path="tests/SnapX.Domain.Tests.Integration/SnapX.Domain.Tests.Integration.csproj" />
+        <Project Path="tests/SnapX.Domain.Tests.Unit/SnapX.Domain.Tests.Unit.csproj" />
+        <Project Path="tests/SnapX.Secrets.Tests.Integration/SnapX.Secrets.Tests.Integration.csproj" />
+        <Project Path="tests/SnapX.Secrets.Tests.Unit/SnapX.Secrets.Tests.Unit.csproj" />
+        <Project Path="tests/SnapX.UI.Abstractions.Tests.Unit/SnapX.UI.Abstractions.Tests.Unit.csproj" />
+        <Project Path="tests/SnapX.UseCases.Tests.Approval/SnapX.UseCases.Tests.Approval.csproj" />
+        <Project Path="tests/SnapX.UseCases.Tests.Component/SnapX.UseCases.Tests.Component.csproj" />
+        <Project Path="tests/SnapX.UseCases.Tests.Integration/SnapX.UseCases.Tests.Integration.csproj" />
+        <Project Path="tests/SnapX.UseCases.Tests.Unit/SnapX.UseCases.Tests.Unit.csproj" />
+    </Folder>
 </Solution>

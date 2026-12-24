@@ -1,0 +1,77 @@
+1. Screen capture
+
+Capture directly into a reusable or appropriately owned buffer.
+
+2. Pixel processing
+
+Span
+
+3. SkiaSharp
+
+Render annotations and transformations without duplicating the entire image unnecessarily.
+
+4. Encoding
+
+Encode into a destination stream or pooled buffer.
+
+5. Storage / upload
+
+Stream data where practical instead of retaining unnecessary intermediate copies.
+
+
+Technologies I'd use
+Technology
+
+Purpose
+
+Span<T>
+
+Allocation-free pixel processing
+
+Memory<T>
+
+Buffer ownership across async operations
+
+ArrayPool<T>
+
+Reusable managed buffers
+
+IMemoryOwner<T>
+
+Explicit buffer lifetime
+
+System.IO.Pipelines
+
+Streaming and backpressure
+
+SkiaSharp
+
+Image rendering and editing
+
+SIMD intrinsics
+
+Accelerated image processing
+
+SafeHandle
+
+Reliable native resource management
+
+NativeAOT
+
+Potentially smaller deployment/runtime footprint
+
+
+
+Five optimizations I'd prioritize
+Zero-copy image handling: Avoid converting between multiple bitmap representations.
+
+Explicit native memory ownership: Dispose SkiaSharp resources deterministically.
+
+Buffer pooling: Reuse large temporary buffers rather than repeatedly allocating them.
+
+Lazy image processing: Don't create resized previews, thumbnails, and full-resolution copies until they're actually needed.
+
+Bounded concurrency: Don't allow multiple screenshot-processing operations to retain huge buffers simultaneously.
+
+
+Concurrently saves to disk and uploads to host

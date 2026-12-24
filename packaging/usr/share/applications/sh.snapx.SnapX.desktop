@@ -1,0 +1,24 @@
+# Copyright 2024-2025 BrycensRanch <brycengranville@outlook.com> & ShareX Team
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[Desktop Entry]
+Name=SnapX
+Comment=Capture, share, and boost productivity.
+Exec=snapx-ui %U
+Icon=sh.snapx.SnapX
+Terminal=false
+Type=Application
+GenericName=Screenshot tool & sharing tool
+Categories=Graphics;Utility
+StartupNotify=true
+Keywords=ShareX;sharenix;sharexen;share;imgur;ocr;ftp;gif;screenshot
+MimeType=image/png;image/apng;image/jpeg;image/jpg;image/gif;image/tiff;image/bmp;image/webp;image/avif;image/jxl;image/jxr;image/exr;image/x-psd;image/openraster;image/x-raw;video/mp4;video/x-msvideo;video/x-flv;video/webm;application/zip;application/x-7z-compressed;application/x-sxcu;application/json;application/epub+zip;video/x-matroska
+Actions=uploadWithSnapX
+X-KDE-Priority=TopLevel
+X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2
+StartupWMClass=snapx-ui
+
+[Desktop Action uploadWithSnapX]
+Name=Upload with SnapX
+Icon=sh.snapx.SnapX
+Exec=snapx-ui %U

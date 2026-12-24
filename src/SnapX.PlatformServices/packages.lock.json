@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net11.0": {
+      "GitVersion.MsBuild": {
+        "type": "Direct",
+        "requested": "[7.0.2, )",
+        "resolved": "7.0.2",
+        "contentHash": "uzPobJ4eDIVWCfBV9TTx5LBqv4JgggZt1/uUDhlnzKvzRMIWEyVGSZcjhE69MDtdopCOq2N5hHGxW55Gp8cGJA=="
+      },
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "wgEpjIPWbtmESdZRPCrc1ydagvG7tHSvojmty7hckhYcQ1+ziCOyBYufPKcWznOhBqwfuBLA9GNNs19ptnsdTA=="
+      },
+      "NWayland": {
+        "type": "Direct",
+        "requested": "[0.12.5, )",
+        "resolved": "0.12.5",
+        "contentHash": "UJgOe3WNh+Qf51CgrENL+Fx6k/6viUx/9DZ4vQFpqlNE8SCNo7PHk2ItOEdo7p1C25GPVNkhtdQ4p5TNOOkWag=="
+      },
+      "PipeWire.NET.Media": {
+        "type": "Direct",
+        "requested": "[0.4.0-dev3, )",
+        "resolved": "0.4.0-dev3",
+        "contentHash": "7s9vOISuTsYa/jRCrietlz1Gd8cLqlc2gNZC4nz0uD/NgkQeAyrDinIkAGYZ/4dotuPf7UqC0tRy/C2onNgDXQ==",
+        "dependencies": {
+          "PipeWire.NET": "0.4.0-dev3"
+        }
+      },
+      "Tmds.DBus.Protocol": {
+        "type": "Direct",
+        "requested": "[0.95.2, )",
+        "resolved": "0.95.2",
+        "contentHash": "4zlJSYYZGCKnF5xE1L5VEm5YsfjLTz5jlWBgvBxHA7yk8Lnys/6WWpeD+CWmNm4QmawR+x0xIbGGZNcMxcy8nQ=="
+      },
+      "PipeWire.NET": {
+        "type": "Transitive",
+        "resolved": "0.4.0-dev3",
+        "contentHash": "mgbgMH5bHGeaWuGE9THU1Z1XA1Fl0RC405O0IvtddYQgMiJ00rhF/ONJj1Z9ujlWU+fahhgf2x8D5hkeGPy1sA=="
+      },
+      "snapx.domain": {
+        "type": "Project"
+      },
+      "snapx.secrets": {
+        "type": "Project"
+      },
+      "snapx.ui.abstractions": {
+        "type": "Project"
+      },
+      "snapx.usecases": {
+        "type": "Project",
+        "dependencies": {
+          "SnapX.Domain": "[0.5.0, )",
+          "SnapX.Secrets": "[0.5.0, )",
+          "SnapX.UI.Abstractions": "[0.5.0, )"
+        }
+      }
+    }
+  }
+}

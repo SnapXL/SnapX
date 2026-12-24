@@ -1,111 +1,174 @@
-﻿<Project>
-  <ItemGroup>
-    <PackageReference Include="GitVersion.MsBuild" Condition="!Exists('packages.config')" Version="6.7.0" PrivateAssets="all"/>
-  </ItemGroup>
-  <PropertyGroup>
-    <Company>BrycensRanch and ShareX Team</Company>
+<Project>
+
+  <PropertyGroup Label="Metadata">
+    <Company>SnapXL</Company>
     <Product>SnapX</Product>
     <Title>SnapX</Title>
     <Description>Capture, share, and boost productivity. All in one.</Description>
-    <Copyright>Copyright (c) 2026 BrycensRanch and ShareX Team</Copyright>
-    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <IncludeDebugSymbolsProjectOutputGroup>false</IncludeDebugSymbolsProjectOutputGroup>
-    <Optimize>true</Optimize>
+    <Copyright>Copyright (c) SnapXL</Copyright>
+    <Version>0.5.0</Version>
+    <IsPackable>false</IsPackable>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Language and Framework">
+    <TargetFramework>net11.0</TargetFramework>
+    <GitVersionTargetFramework>net10.0</GitVersionTargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <LangVersion>15.0</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <TargetFramework>net10.0</TargetFramework>
-    <GitVersionTargetFramework>$(TargetFramework)</GitVersionTargetFramework>
-    <WriteVersionInfoToBuildLog>true</WriteVersionInfoToBuildLog>
-    <RollForward>LatestMajor</RollForward>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <Version>0.5.0</Version>
   </PropertyGroup>
-  <PropertyGroup Condition="!Exists('.git')">
+
+  <PropertyGroup Label="CI Detection">
+    <IsCiEnvironment Condition="'$(CI)' == 'true'">true</IsCiEnvironment>
+    <IsCiEnvironment Condition="'$(GITHUB_ACTIONS)' == 'true'">true</IsCiEnvironment>
+    <IsCiEnvironment Condition="'$(TF_BUILD)' == 'True'">true</IsCiEnvironment>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Reproducibility">
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(ContinuousIntegrationBuild)' == '' and '$(IsCiEnvironment)' == 'true'">true</ContinuousIntegrationBuild>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <IncludeDebugSymbolsProjectOutputGroup>false</IncludeDebugSymbolsProjectOutputGroup>
+    <RestorePackagesWithLockFile Condition="'$(RestorePackagesWithLockFile)' == ''">true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(ContinuousIntegrationBuild)' == 'true'">true</RestoreLockedMode>
+    <RestoreUseStaticGraphEvaluation>true</RestoreUseStaticGraphEvaluation>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Release Defaults" Condition="'$(Configuration)' == 'Release'">
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <PropertyGroup Label="NuGet Audit">
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Code Analysis">
+    <EnableProjectAnalyzers Condition="'$(EnableProjectAnalyzers)' == ''">true</EnableProjectAnalyzers>
+    <EnableNETAnalyzers>$(EnableProjectAnalyzers)</EnableNETAnalyzers>
+    <EnforceCodeStyleInBuild>$(EnableProjectAnalyzers)</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors Condition="'$(EnableProjectAnalyzers)' == 'true'">true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-all</AnalysisLevel>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;SA1633;Proj0501;Proj6013;Proj6014;Proj1003;Proj0300;Proj0003;Proj0010;Proj0452;Proj0042;Proj0039;Proj1101</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Build Hooks">
+    <CustomAfterMicrosoftCommonTargets>$(MSBuildThisFileDirectory)build/AnalyzerHint.targets</CustomAfterMicrosoftCommonTargets>
+    <LinkNativeDepsStatically Condition="'$(LinkNativeDepsStatically)' == '' and '$(_IsPublishing)' == 'true'">true</LinkNativeDepsStatically>
+    <LinkNativeDepsStatically Condition="'$(LinkNativeDepsStatically)' == ''">false</LinkNativeDepsStatically>
+    <IncludeNativeDeps Condition="'$(IncludeNativeDeps)' == ''">true</IncludeNativeDeps>
+    <RepoRoot Condition="'$(RepoRoot)' == ''">$(MSBuildThisFileDirectory)</RepoRoot>
+    <GitVersionEnabled Condition="'$(GitVersionEnabled)' == '' and Exists('$(RepoRoot)/.git') and !Exists('$(RepoRoot)/packages.config')">true</GitVersionEnabled>
+    <OfflineBuild Condition="'$(OfflineBuild)' == ''">false</OfflineBuild>
+    <NoWarn Condition="'$(OfflineBuild)' == 'true'">$(NoWarn);NU1900</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Versioning" Condition="'$(GitVersionEnabled)' != 'true'">
     <UpdateAssemblyInfo>false</UpdateAssemblyInfo>
     <DisableGitVersionTask>true</DisableGitVersionTask>
+    <WriteVersionInfoToBuildLog>true</WriteVersionInfoToBuildLog>
   </PropertyGroup>
-  <PropertyGroup>
+
+  <PropertyGroup Label="Platform Flags">
     <TargetLinux>false</TargetLinux>
     <TargetWindows>false</TargetWindows>
     <TargetMacOS>false</TargetMacOS>
     <TargetFreeBSD>false</TargetFreeBSD>
     <TargetDesktop>false</TargetDesktop>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(RuntimeIdentifier)' != '' and $(RuntimeIdentifier.Contains('browser'))">
-    <DefineConstants>$(DefineConstants);BROWSER</DefineConstants>
+    <HasRuntimeIdentifier>$([System.String]::IsNullOrEmpty('$(RuntimeIdentifier)'))</HasRuntimeIdentifier>
   </PropertyGroup>
 
-  <PropertyGroup Condition="
-    ('$([System.String]::IsNullOrEmpty($(RuntimeIdentifier)))' == 'false' and
-        (
-            $([System.String]::Copy($(RuntimeIdentifier)).StartsWith('linux'))
-            or $(RuntimeIdentifier.Contains('ubuntu'))
-            or $(RuntimeIdentifier.Contains('debian'))
-            or $(RuntimeIdentifier.Contains('fedora'))
-            or $(RuntimeIdentifier.Contains('alpine'))
-            or $(RuntimeIdentifier.Contains('arch'))
-            or $(RuntimeIdentifier.Contains('rhel'))
-            or $(RuntimeIdentifier.Contains('centos'))
-            or $(RuntimeIdentifier.Contains('opensuse'))
-        )
-    )
-    or
-    ('$([System.String]::IsNullOrEmpty($(RuntimeIdentifier)))' == 'true' and
-        $([MSBuild]::IsOSPlatform('Linux'))
-    )
-">
-    <TargetLinux>true</TargetLinux>
+  <PropertyGroup Label="Linux RID Pattern">
+    <LinuxRidPattern>linux|ubuntu|debian|fedora|alpine|arch|rhel|centos|opensuse</LinuxRidPattern>
   </PropertyGroup>
 
+  <PropertyGroup Label="Platform From RuntimeIdentifier" Condition="'$(RuntimeIdentifier)' != ''">
+    <TargetWindows Condition="$(RuntimeIdentifier.StartsWith('win'))">true</TargetWindows>
+    <TargetMacOS Condition="$(RuntimeIdentifier.StartsWith('osx'))">true</TargetMacOS>
+    <TargetFreeBSD Condition="$(RuntimeIdentifier.StartsWith('freebsd'))">true</TargetFreeBSD>
+    <TargetLinux Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(RuntimeIdentifier)', '$(LinuxRidPattern)'))">true</TargetLinux>
+    <DefineConstants Condition="$(RuntimeIdentifier.Contains('browser'))">$(DefineConstants);BROWSER</DefineConstants>
+  </PropertyGroup>
 
-  <PropertyGroup Condition="
-    ('$([System.String]::IsNullOrEmpty($(RuntimeIdentifier)))' == 'false' and
-        $([System.String]::Copy($(RuntimeIdentifier)).StartsWith('win')))
-    or
-    ('$([System.String]::IsNullOrEmpty($(RuntimeIdentifier)))' == 'true' and
-        $([MSBuild]::IsOSPlatform('Windows')))
-">
-    <TargetWindows>true</TargetWindows>
+  <PropertyGroup Label="Platform From Host OS" Condition="'$(RuntimeIdentifier)' == ''">
+    <TargetWindows Condition="$([MSBuild]::IsOSPlatform('Windows'))">true</TargetWindows>
+    <TargetMacOS Condition="$([MSBuild]::IsOSPlatform('OSX'))">true</TargetMacOS>
+    <TargetFreeBSD Condition="$([MSBuild]::IsOSPlatform('FreeBSD'))">true</TargetFreeBSD>
+    <TargetLinux Condition="$([MSBuild]::IsOSPlatform('Linux'))">true</TargetLinux>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Platform Override">
+    <TargetFreeBSD Condition="'$(SNAPX_PRETEND_FREEBSD)' == '1'">true</TargetFreeBSD>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Linux" Condition="'$(TargetLinux)' == 'true'">
+    <DefineConstants>$(DefineConstants);LINUX</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Label="macOS" Condition="'$(TargetMacOS)' == 'true'">
+    <DefineConstants>$(DefineConstants);MACOS</DefineConstants>
+    <TargetFramework>net11.0-macos</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Windows" Condition="'$(TargetWindows)' == 'true'">
     <TargetFramework>$(TargetFramework)-windows10.0.26100.0</TargetFramework>
+    <!-- Windows 10 22H2 -->
+    <TargetPlatformMinVersion>10.0.19045.0</TargetPlatformMinVersion>
   </PropertyGroup>
 
-  <PropertyGroup Condition="
-    ('$([System.String]::IsNullOrEmpty($(RuntimeIdentifier)))' == 'false' and
-        $([System.String]::Copy($(RuntimeIdentifier)).StartsWith('osx')))
-    or
-    ('$([System.String]::IsNullOrEmpty($(RuntimeIdentifier)))' == 'true' and
-        $([MSBuild]::IsOSPlatform('OSX')))
-">
-    <TargetMacOS>true</TargetMacOS>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="
-    (
-        ('$([System.String]::IsNullOrEmpty($(RuntimeIdentifier)))' == 'false' and
-            $([System.String]::Copy($(RuntimeIdentifier)).StartsWith('freebsd')))
-        or
-        ('$([System.String]::IsNullOrEmpty($(RuntimeIdentifier)))' == 'true' and
-            $([MSBuild]::IsOSPlatform('FreeBSD')))
-        or
-        ('$(SNAPX_PRETEND_FREEBSD)' == '1')
-    )
-">
-    <TargetFreeBSD>true</TargetFreeBSD>
+  <PropertyGroup Label="FreeBSD" Condition="'$(TargetFreeBSD)' == 'true'">
     <DefineConstants>$(DefineConstants);FREEBSD</DefineConstants>
   </PropertyGroup>
-  <ItemGroup Condition="'$(TargetMacOS)' == 'true' and ( '$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe' )">
-    <LinkerArg Include="-Wl,-ld_classic" />
-  </ItemGroup>
-  <PropertyGroup Condition="'$(TargetWindows)' == 'true' and ( '$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe' )">
+
+  <PropertyGroup Label="Desktop" Condition="'$(TargetWindows)' == 'true' or '$(TargetLinux)' == 'true' or '$(TargetMacOS)' == 'true' or '$(TargetFreeBSD)' == 'true'">
+    <TargetDesktop>true</TargetDesktop>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Output Kind">
+    <IsExecutable Condition="'$(OutputType)' == 'Exe'">true</IsExecutable>
+    <IsExecutable Condition="'$(OutputType)' == 'WinExe'">true</IsExecutable>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Windows Executables" Condition="'$(TargetWindows)' == 'true' and '$(IsExecutable)' == 'true'">
     <UseCurrentRuntimeIdentifier>true</UseCurrentRuntimeIdentifier>
-    <UseRIDGraph>true</UseRIDGraph>
     <EnableMsixTooling>true</EnableMsixTooling>
     <Platforms>x64;arm64</Platforms>
   </PropertyGroup>
-  <PropertyGroup>
-    <TargetDesktop Condition="'$(TargetWindows)' == 'true'
-                           or '$(TargetLinux)' == 'true'
-                           or '$(TargetMacOS)' == 'true'
-                           or '$(TargetFreeBSD)' == 'true'">true</TargetDesktop>
+
+  <ItemGroup Label="Linker Arguments" Condition="'$(TargetMacOS)' == 'true' and '$(IsExecutable)' == 'true'">
+    <LinkerArg Include="-Wl,-ld_classic" />
+  </ItemGroup>
+
+  <PropertyGroup Label="Test Projects" Condition="$(MSBuildProjectName.Contains('Tests'))">
+    <IsTestProject>true</IsTestProject>
+    <IsPublishable>false</IsPublishable>
   </PropertyGroup>
+
+  <ItemGroup Label="Versioning Packages" Condition="'$(GitVersionEnabled)' == 'true'">
+    <PackageReference Include="GitVersion.MsBuild" Version="7.0.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup Label="Analyzers" Condition="'$(EnableProjectAnalyzers)' == 'true'">
+    <PackageReference Include="Alvecta.Analyzers.PrimitiveObsession" Version="1.27.72" PrivateAssets="all" />
+    <PackageReference Include="DotNetProjectFile.Analyzers" Version="1.20.0" PrivateAssets="all" />
+    <PackageReference Include="E128.Analyzers" Version="3.42.0" PrivateAssets="all" />
+    <PackageReference Include="ErrorProne.NET.CoreAnalyzers" Version="0.9.0-beta.4" PrivateAssets="all" />
+    <PackageReference Include="Meziantou.Analyzer" Version="3.0.362" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+    <PackageReference Include="Patina.NET" Version="4.0.2" PrivateAssets="all" />
+    <PackageReference Include="Roslynator.Analyzers" Version="5.1.0" PrivateAssets="all" />
+    <PackageReference Include="Roslynator.CodeAnalysis.Analyzers" Version="5.1.0" PrivateAssets="all" />
+    <PackageReference Include="Roslynator.Formatting.Analyzers" Version="5.1.0" PrivateAssets="all" />
+    <PackageReference Include="SatorImaging.MeticulousAnalyzer" Version="5.3.0-rc.28" PrivateAssets="all" />
+    <PackageReference Include="StyleCop.Analyzers" Version="1.4.47-beta" PrivateAssets="all" />
+  </ItemGroup>
 </Project>

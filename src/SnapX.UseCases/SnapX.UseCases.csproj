@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Implements application use cases and orchestrates interactions between the domain and infrastructure layers.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SnapX.Domain/SnapX.Domain.csproj"/>
+
+    <ProjectReference Include="../SnapX.Secrets/SnapX.Secrets.csproj"/>
+
+    <ProjectReference Include="../SnapX.UI.Abstractions/SnapX.UI.Abstractions.csproj"/>
+  </ItemGroup>
+</Project>

@@ -1,52 +1,121 @@
-assembly-informational-format: '{SemVer}+g{ShortSha}'
-assembly-versioning-format: '{Major}.{Minor}.{Patch}.{CommitsSinceVersionSource}'
-assembly-file-versioning-format: '{Major}.{Minor}.{Patch}.{CommitsSinceVersionSource}'
-commit-date-format: "yyyy-MM-dd HH:mm:ss zzzz"
-update-build-number: true
-semantic-version-format: Strict
-mode: ContinuousDelivery
-strategies:
-  - Mainline
-  - TaggedCommit
-  - TrackReleaseBranches
-  - VersionInBranchName
-  - MergeMessage
-increment: Inherit
-branches:
-  develop:
-    mode: ContinuousDelivery
-    label: alpha
-    increment: None
-    prevent-increment:
-      when-current-commit-tagged: false
-    track-merge-target: true
-    track-merge-message: true
-    regex: ^dev(elop(ment)?)?$
-    source-branches:
-      - main
-    is-source-branch-for: []
-    tracks-release-branches: true
-    is-release-branch: true
-    is-main-branch: false
-    pre-release-weight: 0
-  main:
-    label: ''
-    increment: None
-    prevent-increment:
-      of-merged-branch: true
-    track-merge-target: false
-    track-merge-message: true
-    regex: ^master$|^main$
-    source-branches: []
-    is-source-branch-for: []
-    tracks-release-branches: false
-    is-release-branch: false
-    is-main-branch: true
-    pre-release-weight: 55000
-commit-message-incrementing: Enabled
-major-version-bump-message: "^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\\([\\w\\s-,/\\\\]*\\))?(!:|:.*\\n\\n((.+\\n)+\\n)?BREAKING CHANGE:\\s.+)"
-minor-version-bump-message: "^(feat)(\\([\\w\\s-,/\\\\]*\\))?:"
-patch-version-bump-message: "^(fix|perf|revert)(\\([\\w\\s-,/\\\\]*\\))?:|^Revert\\s+\\\"[^\\\"]+\\\""
-no-bump-message: \+semver:\s?(none|skip)
-track-merge-target: false
-track-merge-message: true
+calculation:
+  next-version: 0.5.0
+  branches:
+    feature:
+      increment: Inherit
+      is-main-branch: false
+      is-release-branch: false
+      label: "{BranchName}"
+      mode: ContinuousDelivery
+      regex: "^(feature|feat|refactor|fix|chore|docs|test|perf|style)[/-]"
+      source-branches:
+        - main
+        - develop
+        - alpha
+        - beta
+      track-merge-message: true
+      track-merge-target: false
+    main:
+      increment: None
+      is-main-branch: true
+      is-release-branch: false
+      is-source-branch-for: []
+      label: ""
+      prevent-increment:
+        of-merged-branch: true
+      regex: "^master$|^main$"
+      source-branches: []
+      track-merge-message: true
+      track-merge-target: false
+      tracks-release-branches: false
+    develop:
+      increment: Patch
+      is-main-branch: false
+      is-release-branch: false
+      is-source-branch-for: []
+      label: dev
+      mode: ContinuousDelivery
+      prevent-increment:
+        when-current-commit-tagged: false
+      regex: ^dev(elop(ment)?)?$
+      source-branches:
+        - main
+      track-merge-message: true
+      track-merge-target: true
+      tracks-release-branches: true
+    alpha:
+      increment: Patch
+      is-main-branch: false
+      label: alpha
+      mode: ContinuousDelivery
+      regex: "^alpha[/-]"
+      source-branches:
+        - develop
+    beta:
+      increment: Patch
+      is-main-branch: false
+      label: beta
+      mode: ContinuousDelivery
+      regex: "^beta[/-]"
+      source-branches:
+        - develop
+        - alpha
+    rc:
+      increment: None
+      is-main-branch: false
+      is-release-branch: true
+      label: rc
+      mode: ContinuousDelivery
+      regex: "^rc[/-]"
+      source-branches:
+        - develop
+        - beta
+        - alpha
+    release:
+      increment: None
+      is-main-branch: false
+      is-release-branch: true
+      label: ""
+      mode: ContinuousDelivery
+      regex: "^releases?[/-]"
+      source-branches:
+        - main
+        - develop
+        - beta
+        - alpha
+        - rc
+  commit-message-incrementing: Enabled
+  increment: Inherit
+  major-version-bump-message: "^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\\([\\w\\s,\\-\\/\\\\]*\\))?(!:|:.*\\n\\n((.+\\n)+\\n)?BREAKING CHANGE:\\s.+)"
+  minor-version-bump-message: "^(feat)(\\([\\w\\s,\\-\\/\\\\]*\\))?:"
+  mode: ContinuousDelivery
+  no-bump-message: "\\+semver:\\s?(none|skip)"
+  patch-version-bump-message: "^(fix|perf|revert)(\\([\\w\\s,\\-\\/\\\\]*\\))?:|^Revert\\s+\"[^\"]+\""
+  semantic-version-format: Strict
+  strategies:
+    - Mainline
+    - TaggedCommit
+    - TrackReleaseBranches
+    - VersionInBranchName
+    - MergeMessage
+  track-merge-message: true
+  track-merge-target: false
+output:
+  assembly-file-versioning-format: "{Major}.{Minor}.{Patch}.{PreReleaseNumber}"
+  assembly-informational-format: "{SemVer}+g{ShortSha}"
+  assembly-versioning-format: "{Major}.{Minor}.{Patch}.{PreReleaseNumber}"
+  branches:
+    main:
+      pre-release-weight: 55000
+    develop:
+      pre-release-weight: 10000
+    alpha:
+      pre-release-weight: 20000
+    beta:
+      pre-release-weight: 30000
+    rc:
+      pre-release-weight: 40000
+    release:
+      pre-release-weight: 50000
+  commit-date-format: "yyyy-MM-ddTHH:mm:ss zzzz"
+  update-build-number: true
