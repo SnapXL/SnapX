@@ -16,6 +16,16 @@
     <OutputType>WinExe</OutputType>
   </PropertyGroup>
 
+  <PropertyGroup Label="Windows Executables" Condition="'$(TargetWindows)' == 'true' and '$(IsExecutable)' == 'true'">
+    <UseCurrentRuntimeIdentifier>true</UseCurrentRuntimeIdentifier>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <Platforms>x64;arm64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup Label="Linker Arguments" Condition="'$(TargetMacOS)' == 'true' and '$(IsExecutable)' == 'true'">
+    <LinkerArg Include="-Wl,-ld_classic" />
+  </ItemGroup>
+
   <PropertyGroup Label="Publishing">
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
