@@ -1,5 +1,4 @@
 calculation:
-  next-version: 0.5.0
   branches:
     feature:
       increment: Inherit
@@ -7,7 +6,7 @@ calculation:
       is-release-branch: false
       label: "{BranchName}"
       mode: ContinuousDelivery
-      regex: "^(feature|feat|refactor|fix|chore|docs|test|perf|style)[/-]"
+      regex: "^(?<BranchType>feature|feat|refactor|fix|bugfix|hotfix|chore|docs|doc|dep|deps|test|tests|perf|performance|style|build|ci|revert|support|experiment|dependabot|renovate)[/-](?<BranchName>.+)$"
       source-branches:
         - main
         - develop
