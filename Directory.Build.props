@@ -108,29 +108,36 @@
 
   <PropertyGroup Label="Platform Override">
     <TargetFreeBSD Condition="'$(SNAPX_PRETEND_FREEBSD)' == '1'">true</TargetFreeBSD>
+    <IsPlatformSpecificProject Condition="$(MSBuildProjectName.Contains('PlatformServices')) or $(MSBuildProjectName.Contains('build')) or $(MSBuildProjectName.Contains('Avalonia'))">true</IsPlatformSpecificProject>
   </PropertyGroup>
 
-  <PropertyGroup Label="Linux" Condition="'$(TargetLinux)' == 'true'">
+  <PropertyGroup Label="Linux"
+                 Condition="'$(TargetLinux)' == 'true' and '$(IsPlatformSpecificProject)' == 'true'">
     <DefineConstants>$(DefineConstants);LINUX</DefineConstants>
   </PropertyGroup>
 
-  <PropertyGroup Label="macOS" Condition="'$(TargetMacOS)' == 'true'">
+  <PropertyGroup Label="macOS"
+                 Condition="'$(TargetMacOS)' == 'true' and '$(IsPlatformSpecificProject)' == 'true'">
     <DefineConstants>$(DefineConstants);MACOS</DefineConstants>
-    <TargetFramework>net11.0-macos</TargetFramework>
+    <TargetFramework>$(TargetFramework)-macos</TargetFramework>
   </PropertyGroup>
 
-  <PropertyGroup Label="Windows" Condition="'$(TargetWindows)' == 'true'">
+  <PropertyGroup Label="Windows"
+                 Condition="'$(TargetWindows)' == 'true' and '$(IsPlatformSpecificProject)' == 'true'">
     <TargetFramework>$(TargetFramework)-windows10.0.26100.0</TargetFramework>
     <!-- Windows 10 22H2 -->
     <TargetPlatformMinVersion>10.0.19045.0</TargetPlatformMinVersion>
   </PropertyGroup>
 
-  <PropertyGroup Label="FreeBSD" Condition="'$(TargetFreeBSD)' == 'true'">
+  <PropertyGroup Label="FreeBSD"
+                 Condition="'$(TargetFreeBSD)' == 'true' and '$(IsPlatformSpecificProject)' == 'true'">
     <DefineConstants>$(DefineConstants);FREEBSD</DefineConstants>
   </PropertyGroup>
 
-  <PropertyGroup Label="Desktop" Condition="'$(TargetWindows)' == 'true' or '$(TargetLinux)' == 'true' or '$(TargetMacOS)' == 'true' or '$(TargetFreeBSD)' == 'true'">
+  <PropertyGroup Label="Desktop"
+                 Condition="'$(TargetWindows)' == 'true' or '$(TargetLinux)' == 'true' or '$(TargetMacOS)' == 'true' or '$(TargetFreeBSD)' == 'true'">
     <TargetDesktop>true</TargetDesktop>
+    <DefineConstants>$(DefineConstants);DESKTOP</DefineConstants>
   </PropertyGroup>
 
   <PropertyGroup Label="Output Kind">

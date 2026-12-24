@@ -2,6 +2,12 @@
   "version": 1,
   "dependencies": {
     "net11.0": {
+      "Alvecta.Analyzers.PrimitiveObsession": {
+        "type": "Direct",
+        "requested": "[1.27.72, )",
+        "resolved": "1.27.72",
+        "contentHash": "5HuliPCJrxHbjLMBr3Kl6EbCfmbAcbarX4EGxW7xuO1MujoPxbNUpMDti1fjlyT6lFXokCqkF3SZJ1X2/n0bEQ=="
+      },
       "Avalonia": {
         "type": "Direct",
         "requested": "[12.2.2, )",
@@ -48,20 +54,29 @@
           "Avalonia.Skia": "12.2.2"
         }
       },
-      "BrycensRanch.StaticLink.Avalonia": {
-        "type": "Direct",
-        "requested": "[4.157.0-rc.1-8103.1, )",
-        "resolved": "4.157.0-rc.1-8103.1",
-        "contentHash": "FEZOFJL67b0X/ovsfoxrtz+Bruano68GEFT3FPbCy9D66H2Se7K49I//wOSFqMbOX9uHYOol0cM01W33NVyqKg==",
-        "dependencies": {
-          "SkiaSharp": "4.157.0-rc.1.26560.6"
-        }
-      },
       "CommunityToolkit.Mvvm": {
         "type": "Direct",
         "requested": "[8.4.2, )",
         "resolved": "8.4.2",
         "contentHash": "WadCzGEc2U+3e20avRLng4qNtt4zoOGWrdUISqJWrHe3/FSnrYjuM5Sb4yQb09LhkBXrrI4Zt3dLKgRMbItsrg=="
+      },
+      "DotNetProjectFile.Analyzers": {
+        "type": "Direct",
+        "requested": "[1.20.0, )",
+        "resolved": "1.20.0",
+        "contentHash": "RJJiUWf3HsKeCMLHtcA8f6pcJpK/6VSK4huHbV6Bngaawg1zoj5H1b4BZNdIgtyx0RrI/ZI7oN5/hDxm1ig7TA=="
+      },
+      "E128.Analyzers": {
+        "type": "Direct",
+        "requested": "[3.42.0, )",
+        "resolved": "3.42.0",
+        "contentHash": "G/spt2gJPinsBwnLWCrvxEdmsfXpN80XY5yOJtf3SO0+FsRqbM6KrZaU/wwR93Rt1TTuOm186DvfwUnRjfHCEQ=="
+      },
+      "ErrorProne.NET.CoreAnalyzers": {
+        "type": "Direct",
+        "requested": "[0.9.0-beta.4, )",
+        "resolved": "0.9.0-beta.4",
+        "contentHash": "YTYfAB8r5VuAJLuQF/sgTy+iRVM5AW0vXyVWp+BRNqNBjddLZdxc1rBFa2E4EM92uSxa8FraDw6pRw4tf5/qwA=="
       },
       "FluentAvaloniaUI": {
         "type": "Direct",
@@ -93,6 +108,18 @@
         "resolved": "7.0.2",
         "contentHash": "uzPobJ4eDIVWCfBV9TTx5LBqv4JgggZt1/uUDhlnzKvzRMIWEyVGSZcjhE69MDtdopCOq2N5hHGxW55Gp8cGJA=="
       },
+      "Meziantou.Analyzer": {
+        "type": "Direct",
+        "requested": "[3.0.362, )",
+        "resolved": "3.0.362",
+        "contentHash": "/HeB5mHXr5oL0TjU/96jCDMh7KDNrmxJQbSSeActdpv+4wK6NfB+HPwEXPAr5fG44V/3BYm3VdjTJXYPwvyORQ=="
+      },
+      "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
+        "type": "Direct",
+        "requested": "[5.6.0, )",
+        "resolved": "5.6.0",
+        "contentHash": "Kcobt3pnOdO0A+6CKiMHZdTEluJpsfxiV20axtZdmfBQnDmiWTKPJADlgAfdTuKNAnVarrkJa0UEGwuOo91muw=="
+      },
       "Microsoft.DotNet.ILCompiler": {
         "type": "Direct",
         "requested": "[11.0.0, )",
@@ -105,11 +132,54 @@
         "resolved": "11.0.0",
         "contentHash": "wgEpjIPWbtmESdZRPCrc1ydagvG7tHSvojmty7hckhYcQ1+ziCOyBYufPKcWznOhBqwfuBLA9GNNs19ptnsdTA=="
       },
+      "Patina.NET": {
+        "type": "Direct",
+        "requested": "[4.0.2, )",
+        "resolved": "4.0.2",
+        "contentHash": "VRmy1HgLN6UoS9tsvS+l1JL56IxXFyZY7mmsAYv1H20U/JCdJT72+F2zPlbGYnknyJT4hllbmAyY29O8mH9YgQ=="
+      },
+      "ProDiagnostics": {
+        "type": "Direct",
+        "requested": "[12.2.0.1, )",
+        "resolved": "12.2.0.1",
+        "contentHash": "rKv1cyu+ZXCBcccgQLiDGkTTkUb7NfBimqtPENvXETC3+b5wEiFnRxQ7fp2T5fVwSCt/HjWa3sCXGpsASKgGGg==",
+        "dependencies": {
+          "Avalonia": "12.2.0",
+          "Avalonia.Controls.ColorPicker": "12.2.0",
+          "Avalonia.Themes.Simple": "12.2.0",
+          "ProDataGrid.FormulaEngine": "12.2.0.1",
+          "ProDataGrid.FormulaEngine.Excel": "12.2.0.1"
+        }
+      },
       "Pure.DI": {
         "type": "Direct",
         "requested": "[2.5.11, )",
         "resolved": "2.5.11",
         "contentHash": "kCqULO3PyTQPxdWw+lWaFfO8WdkNrBrd2Cw91ZkJ2g/dc8RBnR1unNw7qwD73g/KmAshYGW0NqyDDwm3e7V5PQ=="
+      },
+      "Roslynator.Analyzers": {
+        "type": "Direct",
+        "requested": "[5.1.0, )",
+        "resolved": "5.1.0",
+        "contentHash": "hNU0wdJkQpr3VUAYwOboaIReWSLKmKH6kybXggES3dLZ9J9vtfVsZvCRyl7QMaKgsOMgjPwVc9BiUCth+tmefQ=="
+      },
+      "Roslynator.CodeAnalysis.Analyzers": {
+        "type": "Direct",
+        "requested": "[5.1.0, )",
+        "resolved": "5.1.0",
+        "contentHash": "PGun1f0cbb30U4tzX8htsQibRi0tSFp8Ui1t5HB0seH/NRtETNpQKax9JLgWbtzycjNh+DWVT7Frg+H2RlurRg=="
+      },
+      "Roslynator.Formatting.Analyzers": {
+        "type": "Direct",
+        "requested": "[5.1.0, )",
+        "resolved": "5.1.0",
+        "contentHash": "HzRVUCuarKN/sfFNbjzCEK3M/KTLKxX3T8A91PHC6qz4Qd7vLu+22juewNYS1t0JgLXLQNkGttkW2kVKQkPpfA=="
+      },
+      "SatorImaging.MeticulousAnalyzer": {
+        "type": "Direct",
+        "requested": "[5.3.0-rc.28, )",
+        "resolved": "5.3.0-rc.28",
+        "contentHash": "iFH6RBgc1m494K/f/nHZxmCUAbkwuQ9R35NQmlbu2oSZhKN6O5fTs7X8Kj7Jf0PK5WyvIdOryzpMPWEXu7g26A=="
       },
       "SkiaSharp": {
         "type": "Direct",
@@ -127,6 +197,12 @@
         "resolved": "4.157.0-rc.1.26560.6",
         "contentHash": "USji41KnQE475cCA2r+/LcPS56ez6gN+QuPGJFincAQaJV3zlFc5ALjpiS1DpAxrSkXvMtFgcX3r0aWx6eJ1xg=="
       },
+      "StyleCop.Analyzers": {
+        "type": "Direct",
+        "requested": "[1.4.47-beta, )",
+        "resolved": "1.4.47-beta",
+        "contentHash": "VgQxbOrb93VGDkxE/womwTPML6CpbA873APe0+nHW3K6nIip8iE8wtXDuvyQ3De08xOq6EgVhmgJehPFf+ctyg=="
+      },
       "Avalonia.BuildServices": {
         "type": "Transitive",
         "resolved": "12.0.0",
@@ -134,11 +210,10 @@
       },
       "Avalonia.Controls.ColorPicker": {
         "type": "Transitive",
-        "resolved": "12.1.0",
-        "contentHash": "5ye5pHOKNSPh/lqQlQ/Z4rKwTjzjCGqlWseycjAuJp4DjyDR2ZH1mt3GBgL7K/y1Th+Gxu+LfM9IqIe6UqlxFA==",
+        "resolved": "12.2.0",
+        "contentHash": "B6Xwidq2+m0WHE4KReMemtvjAc6vSAYZ0RLgYZFvBD9ZqyphqHwe4vrgbvL+E1OXbZDZ50VmT0beWRsBXaSyAw==",
         "dependencies": {
-          "Avalonia": "12.1.0",
-          "Avalonia.Remote.Protocol": "12.1.0"
+          "Avalonia": "12.2.0"
         }
       },
       "Avalonia.Controls.DataGrid": {
@@ -180,6 +255,14 @@
           "SkiaSharp": "3.119.4",
           "SkiaSharp.NativeAssets.Linux": "3.119.4",
           "SkiaSharp.NativeAssets.WebAssembly": "3.119.4"
+        }
+      },
+      "Avalonia.Themes.Simple": {
+        "type": "Transitive",
+        "resolved": "12.2.0",
+        "contentHash": "VkS0Nqp7Z+6ahIL0exV6FgyuMG0gLIHRoe5LseWDJ0R/QHh7nI9V7R/PWuuucf7YGr1b+ms/M+6ewOIptbUYxg==",
+        "dependencies": {
+          "Avalonia": "12.2.0"
         }
       },
       "FluentIcons.Common": {
@@ -234,6 +317,19 @@
         "type": "Transitive",
         "resolved": "0.11.0",
         "contentHash": "sTqw0WWcFd/UsF9JoWDn76+2CrCMrNZgR9jgTCqx2WTaSc/UmQ0pgo9Cbn/CRoEyXv+lIHhMygzFexv5p9ve8g=="
+      },
+      "ProDataGrid.FormulaEngine": {
+        "type": "Transitive",
+        "resolved": "12.2.0.1",
+        "contentHash": "nfCM+y+yWSKFo35sykVOXfvi855vlUou1uoVGO9DbHl4WzgJeJgiRzH73Q8TEjyFCedHljD1n/3oZ6e7PFQ9VQ=="
+      },
+      "ProDataGrid.FormulaEngine.Excel": {
+        "type": "Transitive",
+        "resolved": "12.2.0.1",
+        "contentHash": "0/oDMXO9KvuUJmh+xBFuSPZSjqrLOZF36lcwCdXcqCMnYvTOOwAY4ZXVhCkSsMjztHoe33tkclXoGWzz6wg/Xw==",
+        "dependencies": {
+          "ProDataGrid.FormulaEngine": "12.2.0.1"
+        }
       },
       "SkiaSharp.NativeAssets.macOS": {
         "type": "Transitive",
