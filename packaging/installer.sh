@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-set -euo
+set -eu
 
 APP_NAME="SnapX"
 VERSION="1.0.0"
