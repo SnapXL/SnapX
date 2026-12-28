@@ -32,16 +32,25 @@
     <PublishReadyToRun>true</PublishReadyToRun>
     <PublishTrimmed>true</PublishTrimmed>
     <PublishAot>true</PublishAot>
+    <OptimizationPreference>Size</OptimizationPreference>
     <InvariantGlobalization>true</InvariantGlobalization>
 
     <DebuggerSupport>false</DebuggerSupport>
     <EventSourceSupport>false</EventSourceSupport>
     <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
-    <EnableUnsafeBinaryFormatterSerialization>false</EnableUnsafeBinaryFormatterSerialization>
+    <HttpActivityPropagationSupport>false</HttpActivityPropagationSupport>
+    <XmlResolverIsNetworkingEnabledByDefault>false</XmlResolverIsNetworkingEnabledByDefault>
     <UseSystemResourceKeys>true</UseSystemResourceKeys>
     <StackTraceSupport>false</StackTraceSupport>
     <IlcGenerateStackTraceData>false</IlcGenerateStackTraceData>
+    <IlcPgoOptimize>true</IlcPgoOptimize>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
   </PropertyGroup>
+
+  <ItemGroup Label="Optimize GC">
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+  </ItemGroup>
 
   <PropertyGroup Label="Warnings">
     <!-- Avalonia.Controls.DataGrid triggers trim warnings, the app works so I'm going to ignore this -->
@@ -60,10 +69,12 @@
     <PackageReference Include="FluentAvaloniaUI" Version="3.1.0" />
     <PackageReference Include="FluentIcons.Avalonia.Fluent" Version="2.1.348" />
     <PackageReference Include="Pure.DI" Version="2.5.11" PrivateAssets="all" />
+    <PackageReference Include="MarkView.Avalonia" Version="12.5.1" />
   </ItemGroup>
 
   <ItemGroup Label="Projects">
     <ProjectReference Include="../SnapX.UI.Abstractions/SnapX.UI.Abstractions.csproj" />
+    <ProjectReference Include="../SnapX.Infrastructure/SnapX.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup Label="Avalonia (Shared)" Condition="'$(TargetDesktop)' == 'true'">

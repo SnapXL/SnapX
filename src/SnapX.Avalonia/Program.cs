@@ -50,5 +50,5 @@ internal static class Program
 #if LINUX
             .UseWaylandWithFallback()
 #endif
-            .LogToTrace();
+            .LogToTextWriter(Console.Out, Avalonia.Logging.LogEventLevel.Warning);
 }
