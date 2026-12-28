@@ -1,9 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <PackageReference Include="TUnit" Version="1.95.10" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="../../src/SnapX.UseCases/SnapX.UseCases.csproj" />
   </ItemGroup>
 </Project>
