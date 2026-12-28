@@ -68,9 +68,9 @@
       },
       "E128.Analyzers": {
         "type": "Direct",
-        "requested": "[3.42.0, )",
-        "resolved": "3.42.0",
-        "contentHash": "G/spt2gJPinsBwnLWCrvxEdmsfXpN80XY5yOJtf3SO0+FsRqbM6KrZaU/wwR93Rt1TTuOm186DvfwUnRjfHCEQ=="
+        "requested": "[3.44.1, )",
+        "resolved": "3.44.1",
+        "contentHash": "JapXThN9GhumVlVRtwIESliQPlE+Yk3V4YLS5fV+0myjNWAHgrNYHYo/LfaCF5mRXyn4kxLqMY9+Yw1/wC2IPg=="
       },
       "ErrorProne.NET.CoreAnalyzers": {
         "type": "Direct",
@@ -108,11 +108,22 @@
         "resolved": "7.0.2",
         "contentHash": "uzPobJ4eDIVWCfBV9TTx5LBqv4JgggZt1/uUDhlnzKvzRMIWEyVGSZcjhE69MDtdopCOq2N5hHGxW55Gp8cGJA=="
       },
+      "MarkView.Avalonia": {
+        "type": "Direct",
+        "requested": "[12.5.1, )",
+        "resolved": "12.5.1",
+        "contentHash": "EsVfXfRlAxB6GF1JrHFXQtpdYR81n5qQrrbySyKyqco0BDJCHhZzakbk2z3nMFuFrAmSo7AbMs0izP0SNNwr+Q==",
+        "dependencies": {
+          "Avalonia": "12.2.2",
+          "Avalonia.Skia": "12.2.2",
+          "Markdig": "1.8.0"
+        }
+      },
       "Meziantou.Analyzer": {
         "type": "Direct",
-        "requested": "[3.0.362, )",
-        "resolved": "3.0.362",
-        "contentHash": "/HeB5mHXr5oL0TjU/96jCDMh7KDNrmxJQbSSeActdpv+4wK6NfB+HPwEXPAr5fG44V/3BYm3VdjTJXYPwvyORQ=="
+        "requested": "[3.0.365, )",
+        "resolved": "3.0.365",
+        "contentHash": "E/jzsj29ebSvdGfuj+OmLXlTPhnYFqKpXAQp+xfbkhcYyOHb1RNsqJysFUFGw5amJiFkxO5boE94WU9Mi8wI9w=="
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",
@@ -159,21 +170,21 @@
       },
       "Roslynator.Analyzers": {
         "type": "Direct",
-        "requested": "[5.1.0, )",
-        "resolved": "5.1.0",
-        "contentHash": "hNU0wdJkQpr3VUAYwOboaIReWSLKmKH6kybXggES3dLZ9J9vtfVsZvCRyl7QMaKgsOMgjPwVc9BiUCth+tmefQ=="
+        "requested": "[5.1.1, )",
+        "resolved": "5.1.1",
+        "contentHash": "lFppVWAiTJexpalVIBajH9A1zltVqcmke3cugu59PEGO0DMr4VrfOzW0ZlUs8a8hsFojbgUQF/aqltTzMjnewA=="
       },
       "Roslynator.CodeAnalysis.Analyzers": {
         "type": "Direct",
-        "requested": "[5.1.0, )",
-        "resolved": "5.1.0",
-        "contentHash": "PGun1f0cbb30U4tzX8htsQibRi0tSFp8Ui1t5HB0seH/NRtETNpQKax9JLgWbtzycjNh+DWVT7Frg+H2RlurRg=="
+        "requested": "[5.1.1, )",
+        "resolved": "5.1.1",
+        "contentHash": "xf5WlLB1ejPXqe1bRwAZJ8Ut2LVZGclrdqfmuA4kFiXyPD9F/bUR3CurqLHNPKzANHjOpTRS5StV7Pc5FNS+xw=="
       },
       "Roslynator.Formatting.Analyzers": {
         "type": "Direct",
-        "requested": "[5.1.0, )",
-        "resolved": "5.1.0",
-        "contentHash": "HzRVUCuarKN/sfFNbjzCEK3M/KTLKxX3T8A91PHC6qz4Qd7vLu+22juewNYS1t0JgLXLQNkGttkW2kVKQkPpfA=="
+        "requested": "[5.1.1, )",
+        "resolved": "5.1.1",
+        "contentHash": "P/cN8/twQRcSKzLamfKj3RdgTc5QtbZJNUSSId6ivZ/Lh6YGjS08eL1FCUeju6d8gf8xsztjeLdh2cAqbEe+KA=="
       },
       "SatorImaging.MeticulousAnalyzer": {
         "type": "Direct",
@@ -265,6 +276,25 @@
           "Avalonia": "12.2.0"
         }
       },
+      "BouncyCastle.Cryptography": {
+        "type": "Transitive",
+        "resolved": "2.7.0",
+        "contentHash": "U+12df8UEWHgBi04YVf/Lgi2dy3SItlIYvHjjEVa/BngCQIzDCDRBk50DDByCfDvSbe5pRNFr3b7UrVK2kMcLw=="
+      },
+      "FeatherQR": {
+        "type": "Transitive",
+        "resolved": "2.0.0-rc.3",
+        "contentHash": "5VSglpZkdodeKvBdVaCi+KjddlQugOQcflIpg51jS7zORDqIviRC3JlfjxQy1TzE0hW3LwV4cfWRcORof/2fdA=="
+      },
+      "FeatherQR.SkiaSharp": {
+        "type": "Transitive",
+        "resolved": "2.0.0-rc.3",
+        "contentHash": "PC4zZ2X4yRZ8g/47L9wWn0ft592QDW3VtyFGHaZwtCDRH2NpCPG2OzzF5dfQMqrWax7MArfoXvXjzk9XHT6mpw==",
+        "dependencies": {
+          "FeatherQR": "[2.0.0-rc.3]",
+          "SkiaSharp": "4.148.0"
+        }
+      },
       "FluentIcons.Common": {
         "type": "Transitive",
         "resolved": "2.1.348",
@@ -308,6 +338,57 @@
         "resolved": "8.3.1.3",
         "contentHash": "bx8CE8Js+XGX8PUxAHCBDEORt5aaBYtMN4Hr9QFs57Xithh6yjUyYqksizH6eRDhJkwsGI+SXWmPmMm8lZC9Pw=="
       },
+      "Markdig": {
+        "type": "Transitive",
+        "resolved": "1.8.0",
+        "contentHash": "FSbvOVANd1gIM1kPUaMnAQra4kxmvy/OVj3tS7ZpijDH5rk8Hs253y7aMpmQwGy8myOXM/a6VMcACu45hzP/OQ=="
+      },
+      "MetadataExtractor": {
+        "type": "Transitive",
+        "resolved": "2.10.0",
+        "contentHash": "e+w9vboDR1c+ITfr6gWa9UYAEyglVipASjf+Y8N0oBb2pQG0gbX5G3J3lmw8WFX7sua9oIo/pDQdIWFKTYHkSQ==",
+        "dependencies": {
+          "XmpCore": "6.1.10.1"
+        }
+      },
+      "Meziantou.Framework.Fonts": {
+        "type": "Transitive",
+        "resolved": "1.0.20",
+        "contentHash": "6v7mENoBEfujitiP80aMiYrFbO0mqkOl95Ctz01OVGLTjEei40iDqXWqOYLUevGETUExsPqK9DGmsfy5wVynWQ==",
+        "dependencies": {
+          "Meziantou.Framework.Hashing": "1.0.7",
+          "Meziantou.Framework.Unicode": "2.0.21"
+        }
+      },
+      "Meziantou.Framework.Hashing": {
+        "type": "Transitive",
+        "resolved": "1.0.7",
+        "contentHash": "YvyOg9fnXQkZrETHUBW73iPbQ53PfmAeCL2xrSvEJm8hhCL96BbdZk4Lq8guEOmixDZQW/njND1QVt7fazoHrQ=="
+      },
+      "Meziantou.Framework.Imaging": {
+        "type": "Transitive",
+        "resolved": "1.2.32",
+        "contentHash": "wajTxgSYr4QUhqGsJNEDlGIjGkPUzybME6EQRsrfp/bAm+8Zq3yCQES/nvtuwoAeiBhPk0C4Ekq0ymBu1h56TA==",
+        "dependencies": {
+          "Meziantou.Framework.Fonts": "1.0.20",
+          "Meziantou.Framework.Hashing": "1.0.7",
+          "Meziantou.Framework.Unicode": "2.0.21",
+          "Meziantou.Framework.Unicode.Dictionaries": "1.0.10"
+        }
+      },
+      "Meziantou.Framework.Unicode": {
+        "type": "Transitive",
+        "resolved": "2.0.21",
+        "contentHash": "cswy/Dcg6h2+1CpkKHJl4zvkTkW+kCgw1XyE5uCzFZgkqzUy4KZcjVpqxJTHKLxqhRTJrTE+XMOosvT1aio+Pg=="
+      },
+      "Meziantou.Framework.Unicode.Dictionaries": {
+        "type": "Transitive",
+        "resolved": "1.0.10",
+        "contentHash": "FWEJMFoWbpKqpv/OthHsOMVMpo+YBJufK+lJd5DIboxIuP3zf8AuDG3l4VpA2KTaU4ANVdintDe0HOoFDnxnbA==",
+        "dependencies": {
+          "Meziantou.Framework.Unicode": "2.0.21"
+        }
+      },
       "MicroCom.Runtime": {
         "type": "Transitive",
         "resolved": "0.11.7",
@@ -331,6 +412,80 @@
           "ProDataGrid.FormulaEngine": "12.2.0.1"
         }
       },
+      "Sdcb.SimdCodecs.Abstractions": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "rktFNCAQOIbuPgVG4uPMYu8GUwqpTedW16/4R5+JAyeAomiGi3Z29lNGE5gIcHahpZmQPrcMfFEapIZDAEIuJg=="
+      },
+      "Sdcb.SimdCodecs.Color.Icc": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "lkPLsZb+V0/yAM/FT4YVSID1U7YDHvIhPU0Z30XoTrXoTMtoteokiTLbjhLkohro+RjYMMqYjcEKnON79r6dpA==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Heif": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "Fl33rBHci+EPGDZa60v38Ns1oeMdYMtUlW4aFZYwRkMyZm+mo8YQz2a5y/ol1HYxkPbmlyX0C+k7+cN0nb5rVg==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Jpeg": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "UH+sRtcSQpOvWBRpLtfp/+YjWoD9dPVWTPTZagCXbQcd2mPaJKH2g9xGhgRiy4ppOhMo+JaEtA2QnqP4fJcLrw==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Png": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "6oBzap56CNhEIPYBTolpwHNGyL5MH4Q5TZSJEv4UA/B7zTZynfUJV14cj7efVzHYouMRe4+mw92ucU6pCeKnHg==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0",
+          "Sdcb.SimdCodecs.Color.Icc": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Qoi": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "wZ/jZo5/1LaiXSSpiGevFK/1bTUxIEg+fyyPTcVvApu4AGP7eFItabkORGljG64sMhYeQrWH5aHfaHNOQfDMWg==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0"
+        }
+      },
+      "Sdcb.SimdCodecs.Tiff": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "/XDx5R0TloGXhcDtrBUAql476EjjRKON2IV+Qz/xhqR6GddPGFIUZ7lbB24TofkoLc9wafpCAiPRnfp04kGLIA==",
+        "dependencies": {
+          "Sdcb.SimdCodecs.Abstractions": "2.1.0",
+          "Sdcb.SimdCodecs.Jpeg": "2.1.0",
+          "Sdcb.SimdCodecs.Png": "2.1.0"
+        }
+      },
+      "Sdcb.SimdPaddleOCR": {
+        "type": "Transitive",
+        "resolved": "3.0.0",
+        "contentHash": "kIA7Nf9+CkoHU0RqicICZCc86yygD0eT3H26D5nurjR2b7CTmThaTyN27cMm81liL4fJi6F0DHN7YGldqFRIfQ==",
+        "dependencies": {
+          "Sdcb.SimdPaddleOCR.ModelProvider": "1.0.0"
+        }
+      },
+      "Sdcb.SimdPaddleOCR.ModelProvider": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "pVd52DFQ0J7Z6ThtCxrj3r0usMSmEUicKsTLsfhd658/eY8LhjFm9byagle9DlZeAghHI5KSaJZbS1p4To4+Zg=="
+      },
+      "SharpYaml": {
+        "type": "Transitive",
+        "resolved": "3.19.1",
+        "contentHash": "MdxiiKzjX9mQJe+x9FvGOwoLpQoU+i4kSIvmtkejYvR7fvOm/anGP+KBgM/qJXm47yRxcuG2Ziw/bCINOJr51g=="
+      },
       "SkiaSharp.NativeAssets.macOS": {
         "type": "Transitive",
         "resolved": "4.157.0-rc.1.26560.6",
@@ -346,15 +501,81 @@
         "resolved": "4.157.0-rc.1.26560.6",
         "contentHash": "x0vjNB/A0IeI16pf+czkyOiqPhr6rQgoX0vxKe6bRYIS77WhOntu+Mv/pCHnXlVYNeNXBhb2gf4wi6kRRLcnhQ=="
       },
+      "Testably.Abstractions": {
+        "type": "Transitive",
+        "resolved": "11.1.0",
+        "contentHash": "/cCmdwOHoqsh4aSn4G7K25TiYRQf+BSYdzOB7A2854JWrxQMdrgTI6P5Oru/uRpkKxtzJiQGMYe+CVsuPROnpg==",
+        "dependencies": {
+          "Testably.Abstractions.Interface": "11.1.0"
+        }
+      },
+      "Testably.Abstractions.FileSystem.Interface": {
+        "type": "Transitive",
+        "resolved": "11.1.0",
+        "contentHash": "ijeocqwxQWPlcneMvPrPvKbVMTVtqwp3lAOZXuAtMGJFKmzFnFc7W02QsIi8bEZDkpK8ubTz7tLAoSaYVIo7Ng=="
+      },
+      "Testably.Abstractions.Interface": {
+        "type": "Transitive",
+        "resolved": "11.1.0",
+        "contentHash": "9RkXzVTsLye5est4Ixl0jj8Yby1PPMAOk81xuJYvSV2BBiJDxY3YGjOTE+Orqs5Lxr35kVPOP03FyDUyD7gmNg==",
+        "dependencies": {
+          "Testably.Abstractions.FileSystem.Interface": "11.1.0"
+        }
+      },
       "Tmds.DBus.Protocol": {
         "type": "Transitive",
         "resolved": "0.94.1",
         "contentHash": "11YMr7FnAbL83bQmVxlhbIKHvSLxjO81D12Ej0QMSGXMDTxNA9MTOa4MQxx43nv5el/efuPHwzyrj6a5ha2gug=="
       },
+      "Tmds.Ssh": {
+        "type": "Transitive",
+        "resolved": "0.91.0",
+        "contentHash": "v6DDHgMONxs3AASyn6uQwdHY5BLGk4uhSXYea5AwFG9qs58hn6mClCvAxp+YH/36owTkeX9p4+rcjoUWC/N8KA==",
+        "dependencies": {
+          "BouncyCastle.Cryptography": "2.7.0"
+        }
+      },
+      "XmpCore": {
+        "type": "Transitive",
+        "resolved": "6.1.10.1",
+        "contentHash": "/Tp2/e39e7z8hLtS4TXt0FNNZHbf5yNFfHS0/59soXlgOzZlyRZivvzWpvujyaWkTWWgecp/1nHxkuc5vntn7A=="
+      },
+      "snapx.domain": {
+        "type": "Project"
+      },
+      "snapx.infrastructure": {
+        "type": "Project",
+        "dependencies": {
+          "FeatherQR.SkiaSharp": "[2.0.0-rc.3, )",
+          "MetadataExtractor": "[2.10.0, )",
+          "Meziantou.Framework.Imaging": "[1.2.32, )",
+          "Sdcb.SimdCodecs.Heif": "[2.1.0, )",
+          "Sdcb.SimdCodecs.Qoi": "[2.1.0, )",
+          "Sdcb.SimdCodecs.Tiff": "[2.1.0, )",
+          "Sdcb.SimdPaddleOCR": "[3.0.0, )",
+          "SharpYaml": "[3.19.1, )",
+          "SnapX.Domain": "[0.5.0, )",
+          "SnapX.Secrets": "[0.5.0, )",
+          "SnapX.UseCases": "[0.5.0, )",
+          "Testably.Abstractions": "[11.1.0, )",
+          "Tmds.Ssh": "[0.91.0, )"
+        }
+      },
+      "snapx.secrets": {
+        "type": "Project"
+      },
       "snapx.ui.abstractions": {
         "type": "Project",
         "dependencies": {
           "CommunityToolkit.Mvvm": "[8.4.2, )"
+        }
+      },
+      "snapx.usecases": {
+        "type": "Project",
+        "dependencies": {
+          "SnapX.Domain": "[0.5.0, )",
+          "SnapX.Secrets": "[0.5.0, )",
+          "SnapX.UI.Abstractions": "[0.5.0, )"
         }
       }
     },
