@@ -68,6 +68,13 @@ sudo port selfupdate
 sudo port install dotnet-sdk-11 llvm
 ```
 
+### <img src="https://github.com/user-attachments/assets/3909625f-91be-4abc-bde6-e222921119ad" alt="FreeBSD Logo" height="25" width="25"/> FreeBSD 14+
+
+```bash
+# You MUST clone the repo first.
+packaging/bootstrap-freebsd.sh
+```
+
 ## Building from Source
 
 ### System Requirements
