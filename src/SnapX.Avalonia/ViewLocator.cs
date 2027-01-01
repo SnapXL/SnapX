@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-namespace SnapX;
+namespace SnapX.Avalonia;
 
-using Avalonia.Controls;
-using Avalonia.Controls.Templates;
-using SnapX.ViewModels;
-using SnapX.Views;
+using global::Avalonia.Controls;
+using global::Avalonia.Controls.Templates;
+using SnapX.Avalonia.Views;
+using SnapX.UI.Abstractions.ViewModels;
 
 /// <summary>
 /// Given a view model, returns the corresponding view if possible.

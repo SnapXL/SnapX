@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-namespace SnapX;
+namespace SnapX.Avalonia;
 
-using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Markup.Xaml;
+using global::Avalonia;
+using global::Avalonia.Controls.ApplicationLifetimes;
+using global::Avalonia.Markup.Xaml;
+using SnapX.Avalonia.Views;
 using SnapX.Infrastructure.Imaging;
-using SnapX.ViewModels;
-using SnapX.Views;
+using SnapX.UI.Abstractions.ViewModels;
 
 internal sealed partial class App : Application
 {
