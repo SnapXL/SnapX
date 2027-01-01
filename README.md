@@ -90,7 +90,7 @@ Additionally, you can download nightly builds from [here](https://nightly.link/S
 
 **SnapX ships as a single ~40 MiB executable. ShareX GPUI 0.6.0, by comparison, unpacks to ~397 MiB — nearly 10× larger.**
 
-To be fair, ShareX GPUI bundles substantial third-party dependencies, including FFmpeg and ONNX Runtime, which serve legitimate functionality. However, its main application executable alone accounts for approximately **146 MiB**.
+To be fair, ShareX GPUI bundles substantial third-party dependencies, including FFmpeg and ONNX Runtime, which serve important functionality. However, its main executable alone accounts for approximately **146 MiB**.
 
 SnapX takes a different approach: OCR models are downloaded on first use, keeping the initial distribution lean. An internet connection is required for that initial download, and packagers can distribute the models separately.
 
