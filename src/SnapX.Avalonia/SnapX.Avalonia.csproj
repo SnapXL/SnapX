@@ -14,6 +14,7 @@
 
   <PropertyGroup Label="Output Type" Condition="'$(Configuration)' != 'Debug'">
     <OutputType>WinExe</OutputType>
+    <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
   </PropertyGroup>
 
   <PropertyGroup Label="Windows Executables" Condition="'$(TargetWindows)' == 'true' and '$(IsExecutable)' == 'true'">
@@ -21,10 +22,6 @@
     <EnableMsixTooling>true</EnableMsixTooling>
     <Platforms>x64;arm64</Platforms>
   </PropertyGroup>
-
-  <ItemGroup Label="Linker Arguments" Condition="'$(TargetMacOS)' == 'true' and '$(IsExecutable)' == 'true'">
-    <LinkerArg Include="-Wl,-ld_classic" />
-  </ItemGroup>
 
   <PropertyGroup Label="Publishing">
     <PublishSingleFile>true</PublishSingleFile>
@@ -34,15 +31,8 @@
     <PublishAot>true</PublishAot>
     <OptimizationPreference>Size</OptimizationPreference>
     <InvariantGlobalization>true</InvariantGlobalization>
-
-    <DebuggerSupport>false</DebuggerSupport>
-    <EventSourceSupport>false</EventSourceSupport>
-    <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
-    <HttpActivityPropagationSupport>false</HttpActivityPropagationSupport>
+    <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
     <XmlResolverIsNetworkingEnabledByDefault>false</XmlResolverIsNetworkingEnabledByDefault>
-    <UseSystemResourceKeys>true</UseSystemResourceKeys>
-    <StackTraceSupport>false</StackTraceSupport>
-    <IlcGenerateStackTraceData>false</IlcGenerateStackTraceData>
     <IlcPgoOptimize>true</IlcPgoOptimize>
     <ServerGarbageCollection>false</ServerGarbageCollection>
     <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
@@ -52,24 +42,18 @@
     <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
   </ItemGroup>
 
-  <PropertyGroup Label="Warnings">
-    <!-- Avalonia.Controls.DataGrid triggers trim warnings, the app works so I'm going to ignore this -->
-    <ILLinkTreatWarningsAsErrors>false</ILLinkTreatWarningsAsErrors>
-    <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2104;IL3053</WarningsNotAsErrors>
-  </PropertyGroup>
-
   <ItemGroup Label="Resources">
     <AvaloniaResource Include="Assets/**" />
   </ItemGroup>
 
   <ItemGroup Label="Packages">
-    <PackageReference Include="Avalonia" Version="12.2.2" />
-    <PackageReference Include="SkiaSharp" Version="4.157.0-rc.1.26560.6" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="FluentAvaloniaUI" Version="3.1.0" />
-    <PackageReference Include="FluentIcons.Avalonia.Fluent" Version="2.1.348" />
-    <PackageReference Include="Pure.DI" Version="2.5.11" PrivateAssets="all" />
-    <PackageReference Include="MarkView.Avalonia" Version="12.5.1" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.HarfBuzz" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Semi.Avalonia" />
+    <PackageReference Include="Pure.DI" PrivateAssets="all" />
+    <PackageReference Include="MarkView.Avalonia" />
   </ItemGroup>
 
   <ItemGroup Label="Projects">
@@ -77,43 +61,36 @@
     <ProjectReference Include="../SnapX.Infrastructure/SnapX.Infrastructure.csproj" />
   </ItemGroup>
 
-  <ItemGroup Label="Avalonia (Shared)" Condition="'$(TargetDesktop)' == 'true'">
-    <PackageReference Include="Avalonia.HarfBuzz" Version="12.2.2" />
-  </ItemGroup>
-
   <ItemGroup Label="Avalonia (Windows)" Condition="'$(TargetWindows)' == 'true'">
-    <PackageReference Include="Avalonia.Win32" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Win32" />
   </ItemGroup>
 
   <ItemGroup Label="Avalonia (macOS)" Condition="'$(TargetMacOS)' == 'true'">
-    <PackageReference Include="Avalonia.Native" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Native" />
   </ItemGroup>
 
   <ItemGroup Label="Avalonia (Linux/FreeBSD)" Condition="'$(TargetLinux)' == 'true' or '$(TargetFreeBSD)' == 'true'">
-    <PackageReference Include="Avalonia.Wayland" Version="12.2.2" />
-    <PackageReference Include="Avalonia.X11" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Wayland" />
+    <PackageReference Include="Avalonia.X11" />
   </ItemGroup>
 
   <ItemGroup Label="Native (Windows)" Condition="'$(IncludeNativeDeps)' == 'true' and '$(TargetWindows)' == 'true'">
-    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="4.157.0-rc.1.26560.6" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" />
   </ItemGroup>
 
   <ItemGroup Label="Native (macOS)" Condition="'$(IncludeNativeDeps)' == 'true' and '$(TargetMacOS)' == 'true'">
-    <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="4.157.0-rc.1.26560.6" />
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS" />
   </ItemGroup>
 
   <ItemGroup Label="Native (Linux)" Condition="'$(IncludeNativeDeps)' == 'true' and '$(TargetLinux)' == 'true'">
-    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.157.0-rc.1.26560.6" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
   </ItemGroup>
 
   <ItemGroup Label="Native (Static)" Condition="'$(LinkNativeDepsStatically)' == 'true'">
-    <PackageReference Include="BrycensRanch.StaticLink.Avalonia" Version="4.157.0-rc.1-8103.1" />
-    <PackageReference Update="SkiaSharp.NativeAssets.Win32" Publish="false" />
-    <PackageReference Update="SkiaSharp.NativeAssets.macOS" Publish="false" />
-    <PackageReference Update="SkiaSharp.NativeAssets.Linux" Publish="false" />
+    <PackageReference Include="BrycensRanch.StaticLink.Avalonia" />
   </ItemGroup>
 
   <ItemGroup Label="Debug Packages" Condition="'$(Configuration)' == 'Debug'">
-    <PackageReference Include="ProDiagnostics" Version="12.2.0.1" />
+    <PackageReference Include="ProDiagnostics" />
   </ItemGroup>
 </Project>

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "dependencies": {
     "net11.0": {
       "Alvecta.Analyzers.PrimitiveObsession": {
@@ -10,15 +10,15 @@
       },
       "DotNetProjectFile.Analyzers": {
         "type": "Direct",
-        "requested": "[1.20.0, )",
-        "resolved": "1.20.0",
-        "contentHash": "RJJiUWf3HsKeCMLHtcA8f6pcJpK/6VSK4huHbV6Bngaawg1zoj5H1b4BZNdIgtyx0RrI/ZI7oN5/hDxm1ig7TA=="
+        "requested": "[1.21.0, )",
+        "resolved": "1.21.0",
+        "contentHash": "nPsPpcZkpKC8x7B52yxPLFgKx+rlx8jTW8hW+1SNFaYOacm7AXibkYfqwVN7Elzl59RivqECU8ItgpEFzKdnqQ=="
       },
       "E128.Analyzers": {
         "type": "Direct",
-        "requested": "[3.44.1, )",
-        "resolved": "3.44.1",
-        "contentHash": "JapXThN9GhumVlVRtwIESliQPlE+Yk3V4YLS5fV+0myjNWAHgrNYHYo/LfaCF5mRXyn4kxLqMY9+Yw1/wC2IPg=="
+        "requested": "[3.50.0, )",
+        "resolved": "3.50.0",
+        "contentHash": "5koTHNtb9CmBlMbZWcS5c54UC21W4LhFmfpiGV2coqhe9gOLVeH8RUQL8t7zOgetWvN9BIvF8LqGk55UonsGag=="
       },
       "ErrorProne.NET.CoreAnalyzers": {
         "type": "Direct",
@@ -34,9 +34,9 @@
       },
       "Meziantou.Analyzer": {
         "type": "Direct",
-        "requested": "[3.0.365, )",
-        "resolved": "3.0.365",
-        "contentHash": "E/jzsj29ebSvdGfuj+OmLXlTPhnYFqKpXAQp+xfbkhcYyOHb1RNsqJysFUFGw5amJiFkxO5boE94WU9Mi8wI9w=="
+        "requested": "[3.0.367, )",
+        "resolved": "3.0.367",
+        "contentHash": "DJSRffp4TBACMpUWYfzAW0zrztDsCWw563T2QpwH1cQG3mJ7/vSK/9o2fc4AINGBTxOuCAHCj8ymcWvR5/n7ow=="
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",
@@ -46,9 +46,9 @@
       },
       "Microsoft.NET.ILLink.Tasks": {
         "type": "Direct",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "wgEpjIPWbtmESdZRPCrc1ydagvG7tHSvojmty7hckhYcQ1+ziCOyBYufPKcWznOhBqwfuBLA9GNNs19ptnsdTA=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "H3hJJTow1vmqMN9oMERhQY6XSNk0ph9gEKytH4PIhi8p5VA8nx/K+K4GWKmeImckPYnsswIsmd/gPi2CFZSWww=="
       },
       "NWayland": {
         "type": "Direct",
@@ -64,11 +64,11 @@
       },
       "PipeWire.NET.Media": {
         "type": "Direct",
-        "requested": "[0.4.0-dev3, )",
-        "resolved": "0.4.0-dev3",
-        "contentHash": "7s9vOISuTsYa/jRCrietlz1Gd8cLqlc2gNZC4nz0uD/NgkQeAyrDinIkAGYZ/4dotuPf7UqC0tRy/C2onNgDXQ==",
+        "requested": "[0.4.0-dev4, )",
+        "resolved": "0.4.0-dev4",
+        "contentHash": "jwoK+yGnLsv78dLUoKQ2KmrItsG7hmNphP2dp5npnFEtA2mOQC5IMCAJFd0sEMogyoImmyQwdmviS00qfqXFMA==",
         "dependencies": {
-          "PipeWire.NET": "0.4.0-dev3"
+          "PipeWire.NET": "0.4.0-dev4"
         }
       },
       "Roslynator.Analyzers": {
@@ -107,15 +107,10 @@
         "resolved": "0.95.2",
         "contentHash": "4zlJSYYZGCKnF5xE1L5VEm5YsfjLTz5jlWBgvBxHA7yk8Lnys/6WWpeD+CWmNm4QmawR+x0xIbGGZNcMxcy8nQ=="
       },
-      "CommunityToolkit.Mvvm": {
-        "type": "Transitive",
-        "resolved": "8.4.2",
-        "contentHash": "WadCzGEc2U+3e20avRLng4qNtt4zoOGWrdUISqJWrHe3/FSnrYjuM5Sb4yQb09LhkBXrrI4Zt3dLKgRMbItsrg=="
-      },
       "PipeWire.NET": {
         "type": "Transitive",
-        "resolved": "0.4.0-dev3",
-        "contentHash": "mgbgMH5bHGeaWuGE9THU1Z1XA1Fl0RC405O0IvtddYQgMiJ00rhF/ONJj1Z9ujlWU+fahhgf2x8D5hkeGPy1sA=="
+        "resolved": "0.4.0-dev4",
+        "contentHash": "yuYkhjRYeUxFooKyhnS42rLjBmzf5dIdmI14eFmwIHGwjdbohJwcoPwIrpOYzI/w1tqmndjJ2HIEev78jefEnw=="
       },
       "snapx.domain": {
         "type": "Project"
@@ -136,6 +131,12 @@
           "SnapX.Secrets": "[0.5.0, )",
           "SnapX.UI.Abstractions": "[0.5.0, )"
         }
+      },
+      "CommunityToolkit.Mvvm": {
+        "type": "CentralTransitive",
+        "requested": "[8.4.2, )",
+        "resolved": "8.4.2",
+        "contentHash": "WadCzGEc2U+3e20avRLng4qNtt4zoOGWrdUISqJWrHe3/FSnrYjuM5Sb4yQb09LhkBXrrI4Zt3dLKgRMbItsrg=="
       }
     }
   }

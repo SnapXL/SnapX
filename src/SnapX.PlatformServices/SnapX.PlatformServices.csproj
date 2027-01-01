@@ -4,13 +4,13 @@
   </PropertyGroup>
 
   <ItemGroup Label="Linux Platform" Condition="'$(TargetLinux)' == 'true'">
-    <PackageReference Include="PipeWire.NET.Media" Version="0.4.0-dev3" />
-    <PackageReference Include="Tmds.DBus.Protocol" Version="0.95.2" />
-    <PackageReference Include="NWayland" Version="0.12.5" />
+    <PackageReference Include="PipeWire.NET.Media" />
+    <PackageReference Include="Tmds.DBus.Protocol" />
+    <PackageReference Include="NWayland" />
   </ItemGroup>
 
   <ItemGroup Label="Windows Platform" Condition="'$(TargetWindows)' == 'true'">
-    <PackageReference Include="Vortice.Direct3D11" Version="4.0.0-beta" />
+    <PackageReference Include="Vortice.Direct3D11" />
   </ItemGroup>
 
   <ItemGroup>

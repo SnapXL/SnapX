@@ -1,35 +1,32 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Description>Provides infrastructure adapters that integrate application interfaces with external systems and platform-specific implementations.</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup Label="Packages">
-    <PackageReference Include="FeatherQR.SkiaSharp" Version="2.0.0-rc.3" />
-    <PackageReference Include="SharpYaml" Version="3.19.1" />
-    <PackageReference Include="Testably.Abstractions" Version="11.1.0" />
-    <PackageReference Include="MetadataExtractor" Version="2.10.0" />
+    <PackageReference Include="FeatherQR.SkiaSharp" />
+    <PackageReference Include="SharpYaml" />
+    <PackageReference Include="Testably.Abstractions" />
+    <PackageReference Include="MetadataExtractor" />
   </ItemGroup>
 
-  <ItemGroup Label="Image Codecs">
-    <!-- Decode only -->
-    <PackageReference Include="Sdcb.SimdCodecs.Heif" Version="2.1.0" Condition="'$(DisableHEIF)' != 'true' and '$(DisableHEIF)' != '1'" />
-    <PackageReference Include="Sdcb.SimdCodecs.Tiff" Version="2.1.0" Condition="'$(DisableTIFF)' != 'true' and '$(DisableTIFF)' != '1'" />
-    <PackageReference Include="Sdcb.SimdCodecs.Qoi" Version="2.1.0" Condition="'$(DisableQOI)' != 'true' and '$(DisableQOI)' != '1'" />
-    <!-- Used exclusively for JXL, AVIF, and HEIC encode-->
-    <PackageReference Include="Meziantou.Framework.Imaging" Version="1.2.32" Condition="'$(DisableExtendedImageFormats)' != 'true' and '$(DisableExtendedImageFormats)' != '1'" />
+  <ItemGroup Label="Image Codecs" Condition="'$(DisableExtendedImageFormats)' != 'true' and '$(DisableExtendedImageFormats)' != '1'">
+    <!-- Used exclusively for JXL, AVIF, OpenEXR, and HEIC-->
+    <PackageReference Include="Meziantou.Framework.Imaging" />
   </ItemGroup>
 
   <ItemGroup Label="Uploading" Condition="'$(DisableUploads)' != '1'">
-    <PackageReference Include="Tmds.Ssh" Version="0.91.0" />
+    <PackageReference Include="Tmds.Ssh" />
   </ItemGroup>
 
   <ItemGroup Label="OCR" Condition="'$(DisableOCR)' != '1'">
-    <PackageReference Include="Sdcb.SimdPaddleOCR" Version="3.0.0" />
+    <PackageReference Include="Sdcb.SimdPaddleOCR" />
   </ItemGroup>
 
   <!-- On Linux/FreeBSD, we have a mandatory dependency on mime-db, which is included in 95% of desktops already. -->
   <ItemGroup Label="Mime" Condition="'$(TargetLinux)' != 'true' and '$(TargetFreeBSD)' != 'true'">
-    <PackageReference Include="MimeSpy" Version="2.4.1" />
+    <PackageReference Include="MimeSpy" />
   </ItemGroup>
 
 

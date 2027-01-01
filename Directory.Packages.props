@@ -1,0 +1,134 @@
+
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+
+    <AvaloniaVersion>12.2.2</AvaloniaVersion>
+    <RoslynatorVersion>5.1.1</RoslynatorVersion>
+    <SkiaSharpVersion>4.157.0-rc.1.26560.6</SkiaSharpVersion>
+    <TUnitVersion>1.96.0</TUnitVersion>
+  </PropertyGroup>
+
+  <ItemGroup Label="Analyzers" Condition="'$(EnableProjectAnalyzers)' == 'true'">
+    <PackageVersion Include="Alvecta.Analyzers.PrimitiveObsession" Version="1.27.72" />
+    <PackageVersion Include="DotNetProjectFile.Analyzers" Version="1.21.0" />
+    <PackageVersion Include="E128.Analyzers" Version="3.50.0" />
+    <PackageVersion Include="ErrorProne.NET.CoreAnalyzers" Version="0.9.0-beta.4" />
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.367" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+    <PackageVersion Include="Patina.NET" Version="4.0.2" />
+    <PackageVersion Include="Roslynator.Analyzers" Version="$(RoslynatorVersion)" />
+    <PackageVersion Include="Roslynator.CodeAnalysis.Analyzers" Version="$(RoslynatorVersion)" />
+    <PackageVersion Include="Roslynator.Formatting.Analyzers" Version="$(RoslynatorVersion)" />
+    <PackageVersion Include="SatorImaging.MeticulousAnalyzer" Version="5.3.0-rc.28" />
+    <PackageVersion Include="StyleCop.Analyzers" Version="1.4.47-beta" />
+  </ItemGroup>
+
+  <ItemGroup Label="Avalonia">
+    <PackageVersion Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.HarfBuzz" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="MarkView.Avalonia" Version="12.5.1" />
+    <PackageVersion Include="Semi.Avalonia" Version="12.2.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Avalonia" Condition="'$(TargetLinux)' == 'true' or '$(TargetFreeBSD)' == 'true'">
+    <PackageVersion Include="Avalonia.Wayland" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.X11" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Avalonia" Condition="'$(TargetMacOS)' == 'true'">
+    <PackageVersion Include="Avalonia.Native" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Avalonia" Condition="'$(TargetWindows)' == 'true'">
+    <PackageVersion Include="Avalonia.Win32" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Avalonia" Condition="$(MSBuildProjectName.Contains('Avalonia.Tests.Approval')) or $(MSBuildProjectName.Contains('Avalonia.Tests.Component'))">
+    <PackageVersion Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Build">
+    <PackageVersion Include="GitVersion.MsBuild" Version="7.0.2" Condition="'$(GitVersionEnabled)' == 'true'" />
+  </ItemGroup>
+
+  <ItemGroup Label="Core">
+    <PackageVersion Include="FeatherQR.SkiaSharp" Version="2.0.0" />
+    <PackageVersion Include="MetadataExtractor" Version="2.10.0" />
+    <PackageVersion Include="Pure.DI" Version="2.5.11" />
+    <PackageVersion Include="SharpYaml" Version="3.19.1" />
+    <PackageVersion Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
+    <PackageVersion Include="Testably.Abstractions" Version="11.1.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Debug" Condition="'$(Configuration)' == 'Debug'">
+    <PackageVersion Include="ProDiagnostics" Version="12.2.0.1" />
+  </ItemGroup>
+
+  <ItemGroup Label="Imaging" Condition="'$(DisableExtendedImageFormats)' != 'true' and '$(DisableExtendedImageFormats)' != '1'">
+    <PackageVersion Include="Meziantou.Framework.Imaging" Version="1.2.36" />
+  </ItemGroup>
+
+  <ItemGroup Label="Linux" Condition="'$(TargetLinux)' == 'true'">
+    <PackageVersion Include="NWayland" Version="0.12.5" />
+    <PackageVersion Include="PipeWire.NET.Media" Version="0.4.0-dev4" />
+    <PackageVersion Include="Tmds.DBus.Protocol" Version="0.95.2" />
+  </ItemGroup>
+
+  <ItemGroup Label="Native" Condition="'$(IncludeNativeDeps)' == 'true' and '$(TargetLinux)' == 'true'">
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="$(SkiaSharpVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Native" Condition="'$(IncludeNativeDeps)' == 'true' and '$(TargetMacOS)' == 'true'">
+    <PackageVersion Include="SkiaSharp.NativeAssets.macOS" Version="$(SkiaSharpVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Native" Condition="'$(IncludeNativeDeps)' == 'true' and '$(TargetWindows)' == 'true'">
+    <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="$(SkiaSharpVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Native" Condition="'$(LinkNativeDepsStatically)' == 'true'">
+    <PackageVersion Include="BrycensRanch.StaticLink.Avalonia" Version="4.157.0-rc.1-8103.1" />
+  </ItemGroup>
+
+  <ItemGroup Label="OCR" Condition="'$(DisableOCR)' != '1'">
+    <PackageVersion Include="Sdcb.SimdPaddleOCR" Version="3.0.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Other Platforms" Condition="'$(TargetLinux)' != 'true' and '$(TargetFreeBSD)' != 'true'">
+    <PackageVersion Include="MimeSpy" Version="2.4.1" />
+  </ItemGroup>
+
+  <ItemGroup Label="UI">
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup Label="Uploads" Condition="'$(DisableUploads)' != '1'">
+    <PackageVersion Include="Tmds.Ssh" Version="0.91.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Windows" Condition="'$(TargetWindows)' == 'true'">
+    <PackageVersion Include="Vortice.Direct3D11" Version="4.0.0-beta" />
+  </ItemGroup>
+
+  <ItemGroup Label="Tests" Condition="$(MSBuildProjectName.Contains('Tests'))">
+    <PackageVersion Include="Shouldly" Version="5.0.0-preview.3" />
+  </ItemGroup>
+
+  <ItemGroup Label="Tests" Condition="$(MSBuildProjectName.Contains('Tests')) and '$(EnableCodeCoverage)' == 'true'">
+    <PackageVersion Include="TUnit" Version="$(TUnitVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Tests" Condition="$(MSBuildProjectName.Contains('Tests')) and '$(EnableCodeCoverage)' != 'true'">
+    <PackageVersion Include="TUnit.Engine" Version="$(TUnitVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Unit Tests" Condition="$(MSBuildProjectName.Contains('Tests.Unit'))">
+    <PackageVersion Include="Mockolate" Version="4.3.2" />
+  </ItemGroup>
+
+  <ItemGroup Label="Approval Tests" Condition="$(MSBuildProjectName.Contains('Tests.Approval'))">
+    <PackageVersion Include="Snapshooter.TUnit" Version="1.3.1" />
+  </ItemGroup>
+</Project>
