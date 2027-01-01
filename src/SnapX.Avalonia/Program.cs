@@ -1,14 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-namespace SnapX;
-
 using Avalonia;
+
+namespace SnapX.Avalonia;
 
 internal static class Program
 {
     [STAThread]
-    public static void Main(string[] args) => BuildAvaloniaApp()
-        .StartWithClassicDesktopLifetime(args);
+    public static void Main(string[] args)
+    {
+        StartupMetrics.Log("Program started");
+
+        BuildAvaloniaApp()
+            .StartWithClassicDesktopLifetime(args);
+    }
 
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()
@@ -50,5 +55,5 @@ internal static class Program
 #if LINUX
             .UseWaylandWithFallback()
 #endif
-            .LogToTextWriter(Console.Out, Avalonia.Logging.LogEventLevel.Warning);
+            .LogToTextWriter(Console.Out, global::Avalonia.Logging.LogEventLevel.Warning);
 }
