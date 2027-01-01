@@ -139,6 +139,7 @@ ipch/
 *.vsp
 *.vspx
 *.sap
+*.gcdump
 
 # Visual Studio Trace Files
 *.e2e
