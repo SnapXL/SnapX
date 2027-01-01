@@ -86,9 +86,17 @@ SnapX is packaged on:
 Additionally, you can download nightly builds from [here](https://nightly.link/SnapXL/SnapX/workflows/build/develop?preview).
 
 
-# Small by design
+## Small by design
 
-SnapX is **one 32 MiB executable** (~10MiB packed). ShareX's Rust/GPUI edition is 138 MB (~115MiB packed). We also pull in significantly fewer dependencies, and we publish an SBOM so you can see exactly what's inside.
+**SnapX ships as a single ~40 MiB executable. ShareX GPUI 0.6.0, by comparison, unpacks to ~397 MiB — nearly 10× larger.**
+
+To be fair, ShareX GPUI bundles substantial third-party dependencies, including FFmpeg and ONNX Runtime, which serve legitimate functionality. However, its main application executable alone accounts for approximately **146 MiB**.
+
+SnapX takes a different approach: OCR models are downloaded on first use, keeping the initial distribution lean. An internet connection is required for that initial download, and packagers can distribute the models separately.
+
+See exactly what's included in our [SBOM](link).
+
+<sub>Comparison of Linux x64 distributions. ShareX GPUI 0.6.0 extracted size includes bundled dependencies and OCR models; executable size measured separately. SnapX figure represents its executable.</sub>
 
 ## At home on your system
 
