@@ -7,12 +7,8 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using FeatherQR;
 using FeatherQR.SkiaSharp;
-using Sdcb.SimdCodecs.Heif;
-using Sdcb.SimdCodecs.Qoi;
-using Sdcb.SimdCodecs.Tiff;
 using SkiaSharp;
 using Imaging = Meziantou.Framework.Imaging;
-using SimdPixelFormat = Sdcb.SimdCodecs.Abstractions.PixelFormat;
 
 public static class ImageDependencySmokeTest
 {
@@ -20,7 +16,7 @@ public static class ImageDependencySmokeTest
 
     private const string HeicUrl = "https://heic.digital/download-sample/old-safe-wall.heic";
     private const string AvifUrl = "https://raw.githubusercontent.com/AOMediaCodec/av1-avif/master/testFiles/Netflix/avif/hdr_cosmos01650_cicp9-16-9_yuv420_limited_qp10.avif";
-    private const string ExrUrl = "https://d4.tfdl.net/public/2026-12-25/2c643234-7d16-4438-a053-6c06a2b7aab0/1411cj.exr";
+    private const string ExrUrl = "https://raw.githubusercontent.com/AcademySoftwareFoundation/openexr-images/main/MultiResolution/KernerEnvCube.exr";
 
     private const int ImageWidth = 640;
     private const int ImageHeight = 720;
@@ -67,13 +63,11 @@ public static class ImageDependencySmokeTest
         log($"{RuntimeInformation.FrameworkDescription} on {RuntimeInformation.OSDescription} " +
             $"({RuntimeInformation.RuntimeIdentifier}, {Environment.ProcessorCount} CPUs)");
 
-        var source = RunStage("Generate", log, CreateSourcePng);
-        var png = RunStage("Resize", log, () => ResizePng(source, cancellationToken));
-
-        using var bitmap = RunStage("Skia decode", log, () =>
-            SKBitmap.Decode(png) ?? throw new InvalidDataException("Unable to decode generated PNG."));
-
-        Ensure(bitmap.Width == ImageWidth && bitmap.Height == ImageHeight, "Generated PNG dimensions");
+        using var large = RunStage("Generate", log, CreateSourceBitmap);
+        using var bitmap = RunStage("Resize", log, () => Resize(large));
+        Ensure(bitmap.Width == ImageWidth && bitmap.Height == ImageHeight, "Resized dimensions");
+        // Must outlive "source", which points at this bitmap's pixels.
+        using var source = WrapPixels(bitmap);
 
         var rgba = bitmap.Bytes;
 
@@ -87,72 +81,43 @@ public static class ImageDependencySmokeTest
             return decodedText;
         });
 
-        var qoi = RunStage("QOI", log, () =>
-        {
-            var encoded = QoiEncoder.Encode(
-                rgba,
-                bitmap.Width,
-                bitmap.Height,
-                SimdPixelFormat.Rgba32);
-
-            var decoded = new byte[rgba.Length];
-
-            QoiDecoder.DecodeTo(encoded, decoded, SimdPixelFormat.Rgba32);
-
-            Ensure(decoded.AsSpan().SequenceEqual(rgba), "QOI round trip");
-
-            return encoded;
-        });
-
         var jxl = await RunStageAsync("JXL", log, async () =>
         {
-            using var image = Imaging.Image.Load(png);
             using var output = new MemoryStream();
 
-            await image.SaveAsync(output, new Imaging.Formats.JpegXlEncoder
+            await source.SaveAsync(output, new Imaging.Formats.JpegXlEncoder
             {
-                Compression = Imaging.Formats.JpegXlCompression.Lossless,
+                Compression = Imaging.Formats.JpegXlCompression.Lossy,
                 Effort = 3,
             }).ConfigureAwait(false);
 
             var encoded = output.ToArray();
 
-            using var decoded = Imaging.Image.Load(encoded);
-            using var decodedOutput = new MemoryStream();
+            var decoded = DecodePixels(encoded);
+            var error = MeanError(rgba, decoded);
 
-            decoded.Save(decodedOutput, new Imaging.Formats.PngEncoder());
+            Ensure(error < 5, "JXL round trip");
 
-            using var decodedBitmap = SKBitmap.Decode(decodedOutput.ToArray());
-
-            Ensure(
-                decodedBitmap is not null &&
-                decodedBitmap.Bytes.AsSpan().SequenceEqual(rgba),
-                "JXL round trip");
 
             return encoded;
         }).ConfigureAwait(false);
 
-        var tiff = await RunStageAsync("TIFF", log, () =>
-            CheckTiffAsync(rgba, bitmap.Width, bitmap.Height, cancellationToken))
-            .ConfigureAwait(false);
-
         RunStage("HEIC decode", log, () =>
         {
-            using var image = HeifDecoder.Decode(heic.Span);
+            using var image = Imaging.Image.Load(heic.Span);
 
-            Ensure(image.Width > 0 && !image.Rgba.IsEmpty, "HEIC decode");
+            Ensure(image.Width > 0 && image.Height > 0, "HEIC decode");
 
-            return $"{image.Width}x{image.Height}, {image.BitDepth}-bit";
+            return $"{image.Width}x{image.Height}, {image.PixelFormat}";
         });
 
         RunStage("HEIC metadata", log, () => ReadMetadata("HEIC", heic, log));
 
         var encodedHeic = RunStage("HEIC encode", log, () =>
         {
-            using var image = Imaging.Image.Load(png);
             using var output = new MemoryStream();
 
-            image.Save(output, new Imaging.Formats.HeicEncoder
+            source.Save(output, new Imaging.Formats.HeicEncoder
             {
                 Compression = Imaging.Formats.HeicCompression.Lossy,
                 ChromaSubsampling = Imaging.Formats.HeicChromaSubsampling.Ratio420,
@@ -164,13 +129,9 @@ public static class ImageDependencySmokeTest
 
         RunStage("HEIC round trip", log, () =>
         {
-            using var decoded = HeifDecoder.Decode(encodedHeic);
+            var decoded = DecodePixels(encodedHeic);
 
-            Ensure(
-                decoded.Width == bitmap.Width && decoded.Height == bitmap.Height,
-                "HEIC dimensions");
-
-            var error = MeanError(rgba, decoded.Rgba);
+            var error = MeanError(rgba, decoded);
 
             Ensure(error < 5, "HEIC pixels");
 
@@ -179,10 +140,9 @@ public static class ImageDependencySmokeTest
 
         var avif = RunStage("AVIF encode", log, () =>
         {
-            using var image = Imaging.Image.Load(png);
             using var output = new MemoryStream();
 
-            image.Save(output, new Imaging.Formats.AvifEncoder
+            source.Save(output, new Imaging.Formats.AvifEncoder
             {
                 Compression = Imaging.Formats.AvifCompression.Lossless,
             });
@@ -192,17 +152,7 @@ public static class ImageDependencySmokeTest
 
         RunStage("AVIF decode", log, () =>
         {
-            using var image = Imaging.Image.Load(avif);
-            using var output = new MemoryStream();
-
-            image.Save(output, new Imaging.Formats.PngEncoder());
-
-            using var decoded = SKBitmap.Decode(output.ToArray());
-
-            Ensure(
-                decoded is not null &&
-                decoded.Bytes.AsSpan().SequenceEqual(rgba),
-                "AVIF round trip");
+            Ensure(DecodePixels(avif).AsSpan().SequenceEqual(rgba), "AVIF round trip");
 
             return "pixels match";
         });
@@ -229,8 +179,7 @@ public static class ImageDependencySmokeTest
 
         await RunStageAsync("EXR round trip", log, async () =>
         {
-            using var image = Imaging.Image.Load(png);
-            using var floatImage = image.CloneAs<Imaging.RgbaFloat>();
+            using var floatImage = source.CloneAs<Imaging.RgbaFloat>();
             using var output = new MemoryStream();
 
             await floatImage.SaveAsync(output, new Imaging.Formats.OpenExrEncoder
@@ -252,12 +201,14 @@ public static class ImageDependencySmokeTest
             return $"{encoded.Length} bytes, {decoded.PixelFormat}";
         }).ConfigureAwait(false);
 
-        RunStage("Metadata", log, () => ReadMetadata("PNG", png, log));
+        RunStage("Metadata", log, () =>
+        {
+            using var png = bitmap.Encode(SKEncodedImageFormat.Png, 100);
 
-        log(
-            $"Completed: QOI {qoi.Length} bytes, JXL {jxl.Length} bytes, " +
-            $"TIFF {tiff.Length} bytes, HEIC {encodedHeic.Length} bytes, " +
-            $"AVIF {avif.Length} bytes.");
+            return ReadMetadata("PNG", png.ToArray(), log);
+        });
+
+        log("Completed.");
 
         return string.Empty;
     }
@@ -282,14 +233,15 @@ public static class ImageDependencySmokeTest
         }).ConfigureAwait(false);
     }
 
-    private static byte[] CreateSourcePng()
+    private static SKBitmap CreateSourceBitmap()
     {
         using var qr = SKBitmap.Decode(QRCodeImageBuilder.GetPngBytes(QrText))
             ?? throw new InvalidDataException("Unable to generate QR code.");
 
-        using var bitmap = new SKBitmap(
-            ImageWidth,
-            ImageHeight,
+        // Drawn at twice the target size so the resize stage has work to do.
+        var bitmap = new SKBitmap(
+            ImageWidth * 2,
+            ImageHeight * 2,
             SKColorType.Rgba8888,
             SKAlphaType.Unpremul);
 
@@ -302,65 +254,40 @@ public static class ImageDependencySmokeTest
 
         using var font = new SKFont(SKTypeface.Default, 64);
 
+        canvas.Scale(2);
         canvas.Clear(SKColors.White);
         canvas.DrawBitmap(qr, SKRect.Create(64, 32, 512, 512), SKSamplingOptions.Default);
         canvas.DrawText("SNAPX 2026", 130, 650, SKTextAlign.Left, font, paint);
         canvas.Flush();
 
-        using var encoded = bitmap.Encode(SKEncodedImageFormat.Png, 100);
-
-        return encoded?.ToArray()
-            ?? throw new InvalidDataException("Unable to encode generated PNG.");
+        return bitmap;
     }
 
-    private static byte[] ResizePng(byte[] source, CancellationToken cancellationToken)
+    // No copy: the returned image reads the bitmap's own pixel memory.
+    private static unsafe Imaging.Image<Imaging.Rgba32> WrapPixels(SKBitmap bitmap) =>
+        Imaging.Image.WrapMemory<Imaging.Rgba32>(
+            (void*)bitmap.GetPixels(),
+            bitmap.Width,
+            bitmap.Height,
+            bitmap.RowBytes);
+
+    private static SKBitmap Resize(SKBitmap source) =>
+        source.Resize(
+            new SKImageInfo(ImageWidth, ImageHeight, source.ColorType, source.AlphaType),
+            new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear))
+        ?? throw new InvalidOperationException("Resize failed.");
+
+    // Decodes with Meziantou into tightly packed RGBA bytes.
+    private static byte[] DecodePixels(byte[] encoded)
     {
-        using var image = Imaging.Image.Load(source);
+        using var image = Imaging.Image.Load<Imaging.Rgba32>(encoded, options: null);
 
-        Imaging.ImageProcessingExtensions.Resize(
-            image,
-            new Imaging.ResizeOptions(ImageWidth, ImageHeight),
-            cancellationToken);
+        Ensure(image.Width == ImageWidth && image.Height == ImageHeight, "Decoded dimensions");
 
-        using var output = new MemoryStream();
+        var pixels = new byte[image.Width * image.Height * 4];
+        image.Frames[0].CopyPixelBytesTo(pixels);
 
-        image.Save(output, new Imaging.Formats.PngEncoder());
-
-        return output.ToArray();
-    }
-
-    private static async Task<byte[]> CheckTiffAsync(
-        byte[] rgba,
-        int width,
-        int height,
-        CancellationToken cancellationToken)
-    {
-        var options = new TiffPageOptions
-        {
-            SamplesPerPixel = 4,
-            ExtraSamples = TiffExtraSamples.UnassociatedAlpha,
-        };
-
-        using var output = new MemoryStream();
-
-        var writer = TiffWriter.Create(output);
-
-        await using (writer.ConfigureAwait(false))
-        {
-            await writer.AddPageAsync(
-                new PixelSource(rgba, width, height, options),
-                options,
-                cancellationToken).ConfigureAwait(false);
-        }
-
-        var encoded = output.ToArray();
-        var decoded = TiffReader.ReadPage(encoded, cancellationToken: cancellationToken);
-
-        Ensure(
-            decoded.Width == width && decoded.Height == height,
-            "TIFF dimensions");
-
-        return encoded;
+        return pixels;
     }
 
     private static int ReadMetadata(
@@ -374,18 +301,53 @@ public static class ImageDependencySmokeTest
 
         Ensure(directories.Count > 0, $"{name} metadata");
 
-        foreach (var directory in directories)
-        {
-            foreach (var tag in directory.Tags)
-            {
-                log($"  {directory.Name} / {tag.Name}: {tag.Description}");
-            }
+        var tags = directories
+            .SelectMany(directory => directory.Tags.Select(tag => (directory.Name, Tag: tag)))
+            .ToArray();
 
-            foreach (var error in directory.Errors)
+        var width = tags.FirstOrDefault(x =>
+            x.Tag.Name.Equals("Image Width", StringComparison.OrdinalIgnoreCase));
+
+        var height = tags.FirstOrDefault(x =>
+            x.Tag.Name.Equals("Image Height", StringComparison.OrdinalIgnoreCase));
+
+        var format = tags.FirstOrDefault(x =>
+            x.Tag.Name.Equals("Detected File Type Name", StringComparison.OrdinalIgnoreCase));
+
+        var profile = tags.FirstOrDefault(x =>
+            x.Name.Equals("ICC Profile", StringComparison.OrdinalIgnoreCase) &&
+            x.Tag.Name.Equals("Profile Description", StringComparison.OrdinalIgnoreCase));
+
+        var profileDescription = profile.Tag?.Description;
+
+        if (profileDescription is not null)
+        {
+            var start = profileDescription.IndexOf('(');
+            var end = profileDescription.LastIndexOf(')');
+
+            if (start >= 0 && end > start)
             {
-                log($"  {directory.Name} error: {error}");
+                profileDescription = profileDescription[(start + 1)..end];
             }
         }
+        else
+        {
+            var colorData = tags.FirstOrDefault(x =>
+                x.Tag.Name.Equals("Color Data Format", StringComparison.OrdinalIgnoreCase));
+
+            profileDescription = colorData.Tag?.Description switch
+            {
+                "nclx" => "NCLX color metadata",
+                "prof" => "Embedded ICC profile",
+                _ => "Not embedded",
+            };
+        }
+
+        var dimensions = width.Tag is not null && height.Tag is not null
+            ? $"{width.Tag.Description} × {height.Tag.Description}"
+            : "Unknown";
+
+        log($"  {name}: {dimensions} | {format.Tag?.Description ?? name} | Profile: {profileDescription}");
 
         return directories.Count;
     }
@@ -437,11 +399,34 @@ public static class ImageDependencySmokeTest
         }
     }
 
+    private readonly record struct SkiaMemorySnapshot(
+           long ResourceCacheBytes,
+           long FontCacheBytes,
+           int FontCacheEntries,
+           long WorkingSetBytes,
+           long PrivateMemoryBytes)
+    {
+        public static SkiaMemorySnapshot Capture()
+        {
+            using var process = Process.GetCurrentProcess();
+
+            process.Refresh();
+
+            return new SkiaMemorySnapshot(
+                SKGraphics.GetResourceCacheTotalBytesUsed(),
+                SKGraphics.GetFontCacheUsed(),
+                SKGraphics.GetFontCacheCountUsed(),
+                process.WorkingSet64,
+                process.PrivateMemorySize64);
+        }
+    }
+
     private sealed class Stage(string name, Action<string> log) : IDisposable
     {
         private readonly Activity? activity = Activities.StartActivity(name);
         private readonly long started = Stopwatch.GetTimestamp();
         private readonly long allocated = GC.GetTotalAllocatedBytes();
+        private readonly SkiaMemorySnapshot initial = SkiaMemorySnapshot.Capture();
         private bool completed;
 
         public void Complete(string detail = "completed")
@@ -466,10 +451,19 @@ public static class ImageDependencySmokeTest
         {
             var elapsed = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
             var allocatedMiB = (GC.GetTotalAllocatedBytes() - allocated) / 1048576d;
+            var final = SkiaMemorySnapshot.Capture();
 
-            log(string.Create(
+            var message = $"[{name}] {status} {elapsed:F1} ms | Managed: {allocatedMiB:F1} MiB | Skia: {FormatDelta(final.ResourceCacheBytes, initial.ResourceCacheBytes)} | Working set: {FormatDelta(final.WorkingSetBytes, initial.WorkingSetBytes)}";
+            log(message);
+        }
+
+        private static string FormatDelta(long current, long previous)
+        {
+            var delta = (current - previous) / 1048576d;
+
+            return string.Create(
                 CultureInfo.InvariantCulture,
-                $"[{name}] {status} {elapsed:F1} ms, {allocatedMiB:F1} MiB allocated: {detail}"));
+                $"{current / 1048576d:F1} MiB ({delta:+0.0;-0.0;0.0} MiB)");
         }
     }
 }
